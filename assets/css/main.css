@@ -248,6 +248,27 @@ body.menu-open .mobile-menu { transform: translateX(0); visibility: visible; }
   color: #fff;
   padding-top: calc(var(--header-h) + 96px); padding-bottom: 120px;
 }
+/* Per-page hero background images with dark gradient overlay */
+[data-page="about"] .hero {
+  background: linear-gradient(135deg, rgba(7,17,38,0.88) 0%, rgba(11,30,58,0.8) 55%, rgba(18,41,78,0.82) 100%),
+              url(../img/hero-about.jpg) center/cover no-repeat;
+}
+[data-page="solutions"] .hero {
+  background: linear-gradient(135deg, rgba(7,17,38,0.88) 0%, rgba(11,30,58,0.8) 55%, rgba(18,41,78,0.82) 100%),
+              url(../img/hero-solutions.jpg) center/cover no-repeat;
+}
+[data-page="patents"] .hero {
+  background: linear-gradient(135deg, rgba(7,17,38,0.88) 0%, rgba(11,30,58,0.8) 55%, rgba(18,41,78,0.82) 100%),
+              url(../img/hero-patents.jpg) center/cover no-repeat;
+}
+[data-page="opportunities"] .hero {
+  background: linear-gradient(135deg, rgba(7,17,38,0.88) 0%, rgba(11,30,58,0.8) 55%, rgba(18,41,78,0.82) 100%),
+              url(../img/hero-opportunities.jpg) center/cover no-repeat;
+}
+[data-page="contact"] .hero {
+  background: linear-gradient(135deg, rgba(7,17,38,0.88) 0%, rgba(11,30,58,0.8) 55%, rgba(18,41,78,0.82) 100%),
+              url(../img/hero-contact.jpg) center/cover no-repeat;
+}
 .hero::before {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background-image:
