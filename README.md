@@ -61,13 +61,7 @@ Every page ships per-locale `<html lang>`, `<title>`, meta description, canonica
 
 ## Contact form
 
-Front-end validation (name / email / phone / message) with localized error messages and a success state. The submit endpoint is a single constant at the top of `assets/js/main.js`:
-
-```js
-var FORM_ENDPOINT = 'FORM_ENDPOINT_PLACEHOLDER'; // TBD: configure before launch
-```
-
-While it remains the placeholder, the form validates and shows the success state locally without sending data anywhere. Point it at any JSON-accepting endpoint (Formspree, a serverless function, the company API) to go live — the payload is `{ name, company, email, phone, interest, message, locale }`.
+Front-end validation (name / email / phone / message) with localized error messages. There is no server: on a valid submit the form opens the visitor's email app (`mailto:`) addressed to the contact email in `content.js` (`CONTACT.email`), with the subject `Business Enquiry – <name> (<company>)` and every field filled into the body using the page's language. The visitor then presses Send in their email app. The success panel says so and offers a "Try again" link plus the plain address, for visitors without a configured email app.
 
 ## Regenerating images (OG images, PNG favicons)
 
@@ -83,7 +77,6 @@ python3 scripts/make-images.py   # writes assets/img/og-*.png, favicon-32x32.png
 - Specific patent names/numbers
 - Additional partner logos → dashed "預留位置" tile on Home
 - Privacy Policy (`/privacy/`) and Terms of Use (`/terms/`) exist in all 3 languages, but their wording is a **general draft** written for a Hong Kong company website (PDPO Cap. 486). Have it reviewed by the company's legal adviser before relying on it. The copy lives in `content.js` (`privacy`, `terms`, `LEGAL_UPDATED`).
-- Contact form endpoint (see above)
 - Official programme names/figures (QEF 「『智』啟學教」, DTS HK$300M, 全民AI HK$50M) — verify against official sources before launch
 
 ## QA checklist

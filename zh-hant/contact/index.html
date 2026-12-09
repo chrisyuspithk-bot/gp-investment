@@ -33,7 +33,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@600&text=%E7%AE%80&display=swap">
-  <link rel="stylesheet" href="../../assets/css/main.css?v=65dae5c2">
+  <link rel="stylesheet" href="../../assets/css/main.css?v=cff444e6">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"GP Investment Group Limited","url":"https://gpgroup.ai/","description":"AI R&D and enterprise digitalization solutions for Hong Kong education and SMEs.","foundingDate":"2022","parentOrganization":{"@type":"Organization","name":"OrchardTech Greenova Group"},"address":{"@type":"PostalAddress","streetAddress":"Unit 1906-07, 19/F, Shui On Centre, 6-8 Harbour Road","addressLocality":"Wan Chai, Hong Kong","addressCountry":"HK"},"contactPoint":{"@type":"ContactPoint","telephone":"+852-3628-3499","contactType":"customer service","email":"info@gpinvestment.com","availableLanguage":["en","zh-Hant","zh-Hans"]}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://gpgroup.ai/zh-hant/"},{"@type":"ListItem","position":2,"name":"聯絡我們","item":"https://gpgroup.ai/zh-hant/contact/"}]}</script>
 </head>
@@ -131,7 +131,7 @@
           <div class="contact-form-wrap" data-reveal>
             <h2>業務諮詢</h2>
             <p class="form-lead">填寫以下表格，我們的團隊會盡快回覆。</p>
-            <form id="enquiry-form" novalidate data-locale="zh-Hant" data-msg-required="請填寫此欄位" data-msg-email="請輸入有效的電郵地址" data-msg-phone="請輸入有效的電話號碼" data-msg-submit-error="提交時發生錯誤，請稍後再試，或直接電郵 info@gpinvestment.com。">
+            <form id="enquiry-form" novalidate data-locale="zh-Hant" data-mailto="info@gpinvestment.com" data-subject="業務諮詢" data-labels="{&quot;name&quot;:&quot;姓名&quot;,&quot;company&quot;:&quot;公司&quot;,&quot;email&quot;:&quot;電郵&quot;,&quot;phone&quot;:&quot;電話&quot;,&quot;interest&quot;:&quot;感興趣的產品/服務&quot;,&quot;message&quot;:&quot;留言&quot;}" data-msg-required="請填寫此欄位" data-msg-email="請輸入有效的電郵地址" data-msg-phone="請輸入有效的電話號碼" data-msg-submit-error="提交時發生錯誤，請稍後再試，或直接電郵 info@gpinvestment.com。">
               <div class="form-row">
                 <div class="form-field">
                   <label for="f-name">姓名 <span class="req" aria-hidden="true">*</span><span class="visually-hidden">(必填)</span></label>
@@ -174,12 +174,13 @@
                 <p class="form-error" id="f-message-err" hidden></p>
               </div>
               <p class="form-error form-error-global" id="f-global-err" hidden></p>
-              <button type="submit" class="btn btn-primary btn-lg form-submit">提交 <span class="icon icon-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12h15"/><path d="m13.5 6 6 6-6 6"/></svg></span></button>
+              <button type="submit" class="btn btn-primary btn-lg form-submit">以電郵發送 <span class="icon icon-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12h15"/><path d="m13.5 6 6 6-6 6"/></svg></span></button>
             </form>
             <div class="form-success" id="form-success" hidden tabindex="-1" role="status">
               <div class="form-success-icon"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4.5 12.5 5 5 10-11"/></svg></span></div>
-              <h3>提交成功</h3>
-              <p>感謝您的查詢！我們的團隊會盡快與您聯絡。</p>
+              <h3>差一步完成</h3>
+              <p>您的電郵程式已開啟並填好查詢內容，請在電郵程式中按「發送」。</p>
+              <p class="form-mail-fallback">電郵程式沒有開啟？ <a id="form-mailto-link" href="mailto:info@gpinvestment.com">再試一次</a> 或直接電郵至 <a href="mailto:info@gpinvestment.com">info@gpinvestment.com</a></p>
             </div>
           </div>
         </div>
@@ -231,6 +232,6 @@
       <p>&copy; 2026 GP Investment Group Limited. All rights reserved.</p>
     </div>
   </footer>
-  <script src="../../assets/js/main.js?v=14f65ce5" defer></script>
+  <script src="../../assets/js/main.js?v=d09651c0" defer></script>
 </body>
 </html>

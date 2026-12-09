@@ -789,7 +789,7 @@ function renderContact(locale) {
           <div class="contact-form-wrap" data-reveal>
             <h2>${f.title}</h2>
             <p class="form-lead">${f.lead}</p>
-            <form id="enquiry-form" novalidate data-locale="${locale}" data-msg-required="${esc(f.errRequired)}" data-msg-email="${esc(f.errEmail)}" data-msg-phone="${esc(f.errPhone)}" data-msg-submit-error="${esc(f.errSubmit)}">
+            <form id="enquiry-form" novalidate data-locale="${locale}" data-mailto="${ct.email}" data-subject="${esc(f.title)}" data-labels="${esc(JSON.stringify({ name: f.name, company: f.company, email: f.email, phone: f.phone, interest: f.interest, message: f.message }))}" data-msg-required="${esc(f.errRequired)}" data-msg-email="${esc(f.errEmail)}" data-msg-phone="${esc(f.errPhone)}" data-msg-submit-error="${esc(f.errSubmit)}">
               <div class="form-row">
                 <div class="form-field">
                   <label for="f-name">${f.name} <span class="req" aria-hidden="true">*</span><span class="visually-hidden">(${f.required})</span></label>
@@ -832,6 +832,7 @@ ${options}
               <div class="form-success-icon">${icon('check')}</div>
               <h3>${f.successTitle}</h3>
               <p>${f.successBody}</p>
+              <p class="form-mail-fallback">${f.mailNoOpen} <a id="form-mailto-link" href="mailto:${ct.email}">${f.mailRetry}</a> ${f.mailOr} <a href="mailto:${ct.email}">${ct.email}</a></p>
             </div>
           </div>
         </div>

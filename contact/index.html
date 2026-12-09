@@ -34,7 +34,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600&text=%E7%B9%81%E5%85%A8%E6%B0%91&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@600&text=%E7%AE%80&display=swap">
-  <link rel="stylesheet" href="../assets/css/main.css?v=65dae5c2">
+  <link rel="stylesheet" href="../assets/css/main.css?v=cff444e6">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"GP Investment Group Limited","url":"https://gpgroup.ai/","description":"AI R&D and enterprise digitalization solutions for Hong Kong education and SMEs.","foundingDate":"2022","parentOrganization":{"@type":"Organization","name":"OrchardTech Greenova Group"},"address":{"@type":"PostalAddress","streetAddress":"Unit 1906-07, 19/F, Shui On Centre, 6-8 Harbour Road","addressLocality":"Wan Chai, Hong Kong","addressCountry":"HK"},"contactPoint":{"@type":"ContactPoint","telephone":"+852-3628-3499","contactType":"customer service","email":"info@gpinvestment.com","availableLanguage":["en","zh-Hant","zh-Hans"]}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gpgroup.ai/"},{"@type":"ListItem","position":2,"name":"Contact Us","item":"https://gpgroup.ai/contact/"}]}</script>
 </head>
@@ -132,7 +132,7 @@
           <div class="contact-form-wrap" data-reveal>
             <h2>Business Enquiry</h2>
             <p class="form-lead">Fill in the form below and our team will get back to you shortly.</p>
-            <form id="enquiry-form" novalidate data-locale="en" data-msg-required="Please fill in this field" data-msg-email="Please enter a valid email address" data-msg-phone="Please enter a valid phone number" data-msg-submit-error="Something went wrong. Please try again later, or email info@gpinvestment.com directly.">
+            <form id="enquiry-form" novalidate data-locale="en" data-mailto="info@gpinvestment.com" data-subject="Business Enquiry" data-labels="{&quot;name&quot;:&quot;Name&quot;,&quot;company&quot;:&quot;Company&quot;,&quot;email&quot;:&quot;Email&quot;,&quot;phone&quot;:&quot;Phone&quot;,&quot;interest&quot;:&quot;Interested Product/Service&quot;,&quot;message&quot;:&quot;Message&quot;}" data-msg-required="Please fill in this field" data-msg-email="Please enter a valid email address" data-msg-phone="Please enter a valid phone number" data-msg-submit-error="Something went wrong. Please try again later, or email info@gpinvestment.com directly.">
               <div class="form-row">
                 <div class="form-field">
                   <label for="f-name">Name <span class="req" aria-hidden="true">*</span><span class="visually-hidden">(required)</span></label>
@@ -175,12 +175,13 @@
                 <p class="form-error" id="f-message-err" hidden></p>
               </div>
               <p class="form-error form-error-global" id="f-global-err" hidden></p>
-              <button type="submit" class="btn btn-primary btn-lg form-submit">Submit <span class="icon icon-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12h15"/><path d="m13.5 6 6 6-6 6"/></svg></span></button>
+              <button type="submit" class="btn btn-primary btn-lg form-submit">Send via Email <span class="icon icon-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12h15"/><path d="m13.5 6 6 6-6 6"/></svg></span></button>
             </form>
             <div class="form-success" id="form-success" hidden tabindex="-1" role="status">
               <div class="form-success-icon"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4.5 12.5 5 5 10-11"/></svg></span></div>
-              <h3>Submitted successfully</h3>
-              <p>Thank you for your enquiry! Our team will get back to you shortly.</p>
+              <h3>Almost done</h3>
+              <p>Your email app has opened with your enquiry filled in. Press Send there to send it to us.</p>
+              <p class="form-mail-fallback">Email app didn't open? <a id="form-mailto-link" href="mailto:info@gpinvestment.com">Try again</a> or write to <a href="mailto:info@gpinvestment.com">info@gpinvestment.com</a></p>
             </div>
           </div>
         </div>
@@ -232,6 +233,6 @@
       <p>&copy; 2026 GP Investment Group Limited. All rights reserved.</p>
     </div>
   </footer>
-  <script src="../assets/js/main.js?v=14f65ce5" defer></script>
+  <script src="../assets/js/main.js?v=d09651c0" defer></script>
 </body>
 </html>

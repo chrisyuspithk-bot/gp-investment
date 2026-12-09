@@ -38,9 +38,10 @@ const ui = {
     form: {
       title: '業務諮詢', lead: '填寫以下表格，我們的團隊會盡快回覆。',
       name: '姓名', company: '公司', email: '電郵', phone: '電話', interest: '感興趣的產品/服務', message: '留言',
-      required: '必填', optional: '選填', selectPlaceholder: '請選擇…', submit: '提交',
+      required: '必填', optional: '選填', selectPlaceholder: '請選擇…', submit: '以電郵發送',
       errRequired: '請填寫此欄位', errEmail: '請輸入有效的電郵地址', errPhone: '請輸入有效的電話號碼',
-      successTitle: '提交成功', successBody: '感謝您的查詢！我們的團隊會盡快與您聯絡。',
+      successTitle: '差一步完成', successBody: '您的電郵程式已開啟並填好查詢內容，請在電郵程式中按「發送」。',
+      mailNoOpen: '電郵程式沒有開啟？', mailRetry: '再試一次', mailOr: '或直接電郵至',
       errSubmit: '提交時發生錯誤，請稍後再試，或直接電郵 info@gpinvestment.com。',
       options: [
         '學界AI方案（AI本地部署/RAG/AI教學/行政自動化）',
@@ -69,9 +70,10 @@ const ui = {
     form: {
       title: '业务咨询', lead: '填写以下表格，我们的团队会尽快回复。',
       name: '姓名', company: '公司', email: '电邮', phone: '电话', interest: '感兴趣的产品/服务', message: '留言',
-      required: '必填', optional: '选填', selectPlaceholder: '请选择…', submit: '提交',
+      required: '必填', optional: '选填', selectPlaceholder: '请选择…', submit: '以电邮发送',
       errRequired: '请填写此字段', errEmail: '请输入有效的电邮地址', errPhone: '请输入有效的电话号码',
-      successTitle: '提交成功', successBody: '感谢您的查询！我们的团队会尽快与您联系。',
+      successTitle: '差一步完成', successBody: '您的电邮程序已打开并填好查询内容，请在电邮程序中按「发送」。',
+      mailNoOpen: '电邮程序没有打开？', mailRetry: '再试一次', mailOr: '或直接电邮至',
       errSubmit: '提交时发生错误，请稍后再试，或直接电邮 info@gpinvestment.com。',
       options: [
         '学界AI方案（AI本地部署/RAG/AI教学/行政自动化）',
@@ -100,9 +102,10 @@ const ui = {
     form: {
       title: 'Business Enquiry', lead: 'Fill in the form below and our team will get back to you shortly.',
       name: 'Name', company: 'Company', email: 'Email', phone: 'Phone', interest: 'Interested Product/Service', message: 'Message',
-      required: 'required', optional: 'optional', selectPlaceholder: 'Please select…', submit: 'Submit',
+      required: 'required', optional: 'optional', selectPlaceholder: 'Please select…', submit: 'Send via Email',
       errRequired: 'Please fill in this field', errEmail: 'Please enter a valid email address', errPhone: 'Please enter a valid phone number',
-      successTitle: 'Submitted successfully', successBody: "Thank you for your enquiry! Our team will get back to you shortly.",
+      successTitle: 'Almost done', successBody: 'Your email app has opened with your enquiry filled in. Press Send there to send it to us.',
+      mailNoOpen: "Email app didn't open?", mailRetry: 'Try again', mailOr: 'or write to',
       errSubmit: 'Something went wrong. Please try again later, or email info@gpinvestment.com directly.',
       options: [
         'Education AI Solutions (On-Premise/RAG/Teaching/Admin)',

@@ -2,12 +2,6 @@
 (function () {
   'use strict';
 
-  /* TBD: configure the production form endpoint before launch, e.g.
-     var FORM_ENDPOINT = 'https://api.gpinvestment.com/enquiry';
-     When left as the placeholder, the form validates and shows the success
-     state locally without sending data anywhere. */
-  var FORM_ENDPOINT = 'FORM_ENDPOINT_PLACEHOLDER';
-
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- header scroll state ---------- */
@@ -165,7 +159,10 @@
     }
     ['f-name', 'f-email', 'f-phone', 'f-message'].forEach(function (id) {
       var el = document.getElementById(id);
-      if (el) el.addEventListener('blur', function () { validate(el); });
+      if (!el) return;
+      el.addEventListener('blur', function () { validate(el); });
+      /* clear an error as soon as it is fixed, so the layout doesn't jump under the submit button */
+      el.addEventListener('input', function () { if (el.getAttribute('aria-invalid') === 'true') validate(el); });
     });
 
     form.addEventListener('submit', function (e) {
@@ -179,39 +176,25 @@
         if (firstInvalid) firstInvalid.focus();
         return;
       }
-      var payload = {
-        name: form.name.value.trim(),
-        company: form.company.value.trim(),
-        email: form.email.value.trim(),
-        phone: form.phone.value.trim(),
-        interest: form.interest.value,
-        message: form.message.value.trim(),
-        locale: locale,
-      };
-      function showSuccess() {
-        form.hidden = true;
-        var success = document.getElementById('form-success');
-        if (success) { success.hidden = false; success.focus(); }
-      }
-      if (!FORM_ENDPOINT || FORM_ENDPOINT === 'FORM_ENDPOINT_PLACEHOLDER') {
-        /* endpoint not configured yet (TBD) — validate locally only */
-        showSuccess();
-        return;
-      }
-      var submitBtn = form.querySelector('.form-submit');
-      if (submitBtn) submitBtn.disabled = true;
-      fetch(FORM_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(payload),
-      }).then(function (res) {
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        showSuccess();
-      }).catch(function () {
-        if (globalErr) { globalErr.textContent = msgs.submitError; globalErr.hidden = false; }
-      }).finally(function () {
-        if (submitBtn) submitBtn.disabled = false;
+      /* No server: open the visitor's email app with the enquiry filled in. */
+      var labels = {};
+      try { labels = JSON.parse(form.dataset.labels || '{}'); } catch (err) { labels = {}; }
+      var v = function (n) { return form[n] ? form[n].value.trim() : ''; };
+      var lines = [];
+      ['name', 'company', 'email', 'phone', 'interest'].forEach(function (n) {
+        if (v(n)) lines.push((labels[n] || n) + ': ' + v(n));
       });
+      lines.push('', (labels.message || 'Message') + ':', v('message'));
+      var subject = (form.dataset.subject || 'Enquiry') + ' – ' + v('name') + (v('company') ? ' (' + v('company') + ')' : '');
+      var href = 'mailto:' + (form.dataset.mailto || '') +
+        '?subject=' + encodeURIComponent(subject) +
+        '&body=' + encodeURIComponent(lines.join('\r\n'));
+      var retry = document.getElementById('form-mailto-link');
+      if (retry) retry.href = href;
+      window.location.href = href;
+      form.hidden = true;
+      var success = document.getElementById('form-success');
+      if (success) { success.hidden = false; success.focus(); }
     });
   }
 })();

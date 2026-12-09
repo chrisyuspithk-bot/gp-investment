@@ -1195,3 +1195,6 @@ html[lang="en"] .legal-toc-title { text-transform: uppercase; letter-spacing: 0.
   .ticker::-webkit-scrollbar { display: none; }
   .ticker-track > [aria-hidden="true"] { display: none; }
 }
+.form-mail-fallback { margin-top: 16px !important; font-size: 0.875rem; color: var(--muted); }
+.form-mail-fallback a { color: var(--violet-t); font-weight: 600; }
+.contact-form-wrap .form-success { border: 0; box-shadow: none; background: transparent; padding: 24px 0; scroll-margin-top: calc(var(--header-h) + 24px); }
