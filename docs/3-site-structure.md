@@ -98,7 +98,7 @@ Inject on every page (sitewide `Organization`), plus `WebSite` on Home and `Brea
     "@type": "ContactPoint",
     "telephone": "+852-3628-3499",
     "contactType": "customer service",
-    "email": "info@gpinvestment.com",
+    "email": "kwongyl@gpgroup.ai",
     "availableLanguage": ["zh-Hant", "zh-Hans", "en"]
   }
 }

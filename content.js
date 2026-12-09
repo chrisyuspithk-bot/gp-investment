@@ -42,7 +42,7 @@ const ui = {
       errRequired: '請填寫此欄位', errEmail: '請輸入有效的電郵地址', errPhone: '請輸入有效的電話號碼',
       successTitle: '差一步完成', successBody: '您的電郵程式已開啟並填好查詢內容，請在電郵程式中按「發送」。',
       mailNoOpen: '電郵程式沒有開啟？', mailRetry: '再試一次', mailOr: '或直接電郵至',
-      errSubmit: '提交時發生錯誤，請稍後再試，或直接電郵 info@gpinvestment.com。',
+      errSubmit: '提交時發生錯誤，請稍後再試，或直接電郵 kwongyl@gpgroup.ai。',
       options: [
         '學界AI方案（AI本地部署/RAG/AI教學/行政自動化）',
         '企業AI方案（AI本地部署/RAG/內部AI應用）',
@@ -74,7 +74,7 @@ const ui = {
       errRequired: '请填写此字段', errEmail: '请输入有效的电邮地址', errPhone: '请输入有效的电话号码',
       successTitle: '差一步完成', successBody: '您的电邮程序已打开并填好查询内容，请在电邮程序中按「发送」。',
       mailNoOpen: '电邮程序没有打开？', mailRetry: '再试一次', mailOr: '或直接电邮至',
-      errSubmit: '提交时发生错误，请稍后再试，或直接电邮 info@gpinvestment.com。',
+      errSubmit: '提交时发生错误，请稍后再试，或直接电邮 kwongyl@gpgroup.ai。',
       options: [
         '学界AI方案（AI本地部署/RAG/AI教学/行政自动化）',
         '企业AI方案（AI本地部署/RAG/内部AI应用）',
@@ -106,7 +106,7 @@ const ui = {
       errRequired: 'Please fill in this field', errEmail: 'Please enter a valid email address', errPhone: 'Please enter a valid phone number',
       successTitle: 'Almost done', successBody: 'Your email app has opened with your enquiry filled in. Press Send there to send it to us.',
       mailNoOpen: "Email app didn't open?", mailRetry: 'Try again', mailOr: 'or write to',
-      errSubmit: 'Something went wrong. Please try again later, or email info@gpinvestment.com directly.',
+      errSubmit: 'Something went wrong. Please try again later, or email kwongyl@gpgroup.ai directly.',
       options: [
         'Education AI Solutions (On-Premise/RAG/Teaching/Admin)',
         'Enterprise AI Solutions (On-Premise/RAG/Internal AI Apps)',
@@ -130,7 +130,7 @@ const CONTACT = {
   tel: '(+852) 3628 3499',
   telHref: '+85236283499',
   fax: '(+852) 3628 3498',
-  email: 'info@gpinvestment.com',
+  email: 'kwongyl@gpgroup.ai',
 };
 
 /* ------------------------------------------------------------------ */
@@ -945,15 +945,15 @@ const contact = {
   meta: {
     'zh-Hant': {
       title: '聯絡我們 | GP Investment Group Limited',
-      description: '聯絡GP Investment Group Limited：香港灣仔港灣道6-8號瑞安中心19樓1906-07室，電話 (+852) 3628 3499，電郵 info@gpinvestment.com。歡迎查詢AI教育方案、企業AI方案及技術產品。',
+      description: '聯絡GP Investment Group Limited：香港灣仔港灣道6-8號瑞安中心19樓1906-07室，電話 (+852) 3628 3499，電郵 kwongyl@gpgroup.ai。歡迎查詢AI教育方案、企業AI方案及技術產品。',
     },
     'zh-Hans': {
       title: '联系我们 | GP Investment Group Limited',
-      description: '联系GP Investment Group Limited：香港湾仔港湾道6-8号瑞安中心19楼1906-07室，电话 (+852) 3628 3499，电邮 info@gpinvestment.com。欢迎查询AI教育方案、企业AI方案及技术产品。',
+      description: '联系GP Investment Group Limited：香港湾仔港湾道6-8号瑞安中心19楼1906-07室，电话 (+852) 3628 3499，电邮 kwongyl@gpgroup.ai。欢迎查询AI教育方案、企业AI方案及技术产品。',
     },
     en: {
       title: 'Contact Us | GP Investment Group Limited',
-      description: 'Contact GP Investment Group Limited: Unit 1906-07, 19/F, Shui On Centre, 6-8 Harbour Road, Wan Chai, Hong Kong · (+852) 3628 3499 · info@gpinvestment.com. Enquire about our AI education solutions, enterprise AI solutions, and technology products.',
+      description: 'Contact GP Investment Group Limited: Unit 1906-07, 19/F, Shui On Centre, 6-8 Harbour Road, Wan Chai, Hong Kong · (+852) 3628 3499 · kwongyl@gpgroup.ai. Enquire about our AI education solutions, enterprise AI solutions, and technology products.',
     },
   },
   hero: {
@@ -995,7 +995,7 @@ const privacy = {
       { h: 'Data retention and security', body: ['We keep personal data only for as long as necessary for the purposes described above, or as required by law, and then delete it. We take reasonable technical and organisational measures to protect your data against unauthorised access, loss or misuse. However, no transmission over the internet is completely secure.'] },
       { h: 'Your rights', body: ['Under the Personal Data (Privacy) Ordinance, you have the right to request access to, and correction of, the personal data we hold about you. You may also withdraw any consent you have given for direct marketing at any time. To make a request, contact us using the details below. We may charge a reasonable fee for processing a data access request, as permitted by law.'] },
       { h: 'Changes to this policy', body: ['We may update this policy from time to time. The latest version will always be posted on this page, with the date it was last updated.'] },
-      { h: 'Contact us', body: ['For any questions about this policy or your personal data, please contact:', ['Email: info@gpinvestment.com', 'Tel: (+852) 3628 3499', 'Address: Unit 1906-07, 19/F, Shui On Centre, 6-8 Harbour Road, Wan Chai, Hong Kong']] },
+      { h: 'Contact us', body: ['For any questions about this policy or your personal data, please contact:', ['Email: kwongyl@gpgroup.ai', 'Tel: (+852) 3628 3499', 'Address: Unit 1906-07, 19/F, Shui On Centre, 6-8 Harbour Road, Wan Chai, Hong Kong']] },
     ],
     'zh-Hant': [
       { h: '引言', body: ['GP Investment Group Limited（「GP Investment」或「我們」）致力保護您的個人資料，並根據香港《個人資料（私隱）條例》（第486章）處理有關資料。本政策適用於本網站，以及您透過本網站向我們發出的查詢。'] },
@@ -1006,7 +1006,7 @@ const privacy = {
       { h: '資料保留及保安', body: ['我們只會在達致上述目的所需的期間內，或在法律要求的期間內保留個人資料，其後會將其刪除。我們採取合理的技術及組織措施，保護您的資料免受未經授權的存取、遺失或濫用。然而，任何互聯網傳輸均無法保證完全安全。'] },
       { h: '您的權利', body: ['根據《個人資料（私隱）條例》，您有權要求查閱及改正我們所持有關於您的個人資料。您亦可隨時撤回您就直接促銷所給予的同意。如需提出要求，請透過以下聯絡方式與我們聯絡。在法律許可的情況下，我們可就處理查閱資料要求收取合理費用。'] },
       { h: '政策修訂', body: ['我們可能不時更新本政策。最新版本將一直刊登於本頁，並註明最後更新日期。'] },
-      { h: '聯絡我們', body: ['如對本政策或您的個人資料有任何疑問，請聯絡：', ['電郵：info@gpinvestment.com', '電話：(+852) 3628 3499', '地址：香港灣仔港灣道6-8號瑞安中心19樓1906-07室']] },
+      { h: '聯絡我們', body: ['如對本政策或您的個人資料有任何疑問，請聯絡：', ['電郵：kwongyl@gpgroup.ai', '電話：(+852) 3628 3499', '地址：香港灣仔港灣道6-8號瑞安中心19樓1906-07室']] },
     ],
     'zh-Hans': [
       { h: '引言', body: ['GP Investment Group Limited（“GP Investment”或“我们”）致力保护您的个人资料，并根据香港《个人资料（私隐）条例》（第486章）处理有关资料。本政策适用于本网站，以及您通过本网站向我们发出的查询。'] },
@@ -1017,7 +1017,7 @@ const privacy = {
       { h: '资料保留及安全', body: ['我们只会在达致上述目的所需的期间内，或在法律要求的期间内保留个人资料，其后会将其删除。我们采取合理的技术及组织措施，保护您的资料免受未经授权的访问、遗失或滥用。然而，任何互联网传输均无法保证完全安全。'] },
       { h: '您的权利', body: ['根据《个人资料（私隐）条例》，您有权要求查阅及更正我们所持有关于您的个人资料。您亦可随时撤回您就直接促销所给予的同意。如需提出要求，请通过以下联系方式与我们联系。在法律许可的情况下，我们可就处理查阅资料要求收取合理费用。'] },
       { h: '政策修订', body: ['我们可能不时更新本政策。最新版本将一直刊登于本页，并注明最后更新日期。'] },
-      { h: '联系我们', body: ['如对本政策或您的个人资料有任何疑问，请联系：', ['电邮：info@gpinvestment.com', '电话：(+852) 3628 3499', '地址：香港湾仔港湾道6-8号瑞安中心19楼1906-07室']] },
+      { h: '联系我们', body: ['如对本政策或您的个人资料有任何疑问，请联系：', ['电邮：kwongyl@gpgroup.ai', '电话：(+852) 3628 3499', '地址：香港湾仔港湾道6-8号瑞安中心19楼1906-07室']] },
     ],
   },
 };
@@ -1045,7 +1045,7 @@ const terms = {
       { h: 'Disclaimer and limitation of liability', body: ['This website is provided on an "as is" and "as available" basis. To the fullest extent permitted by law, GP Investment excludes all warranties and will not be liable for any loss or damage arising from your use of, or inability to use, this website or any information on it.'] },
       { h: 'Changes to these terms', body: ['We may revise these terms at any time by updating this page. Your continued use of the website after any change means you accept the revised terms.'] },
       { h: 'Governing law', body: ['These terms are governed by the laws of the Hong Kong Special Administrative Region. Any dispute arising from them is subject to the non-exclusive jurisdiction of the courts of Hong Kong.'] },
-      { h: 'Contact us', body: ['For questions about these terms, please contact info@gpinvestment.com or call (+852) 3628 3499.'] },
+      { h: 'Contact us', body: ['For questions about these terms, please contact kwongyl@gpgroup.ai or call (+852) 3628 3499.'] },
     ],
     'zh-Hant': [
       { h: '接受條款', body: ['本網站由 GP Investment Group Limited（「GP Investment」或「我們」）營運。當您瀏覽或使用本網站，即表示您同意本使用條款。如您不同意，請勿使用本網站。'] },
@@ -1058,7 +1058,7 @@ const terms = {
       { h: '免責聲明及責任限制', body: ['本網站按「現狀」及「現有」基礎提供。在法律許可的最大範圍內，GP Investment 不作任何保證，亦不會就您使用或無法使用本網站或其任何資料而引致的任何損失或損害承擔責任。'] },
       { h: '條款修訂', body: ['我們可隨時更新本頁以修訂本條款。如您在條款修訂後繼續使用本網站，即表示您接受經修訂的條款。'] },
       { h: '管轄法律', body: ['本條款受香港特別行政區法律管轄。因本條款引起的任何爭議，均受香港法院的非專屬司法管轄權管轄。'] },
-      { h: '聯絡我們', body: ['如對本條款有任何疑問，請電郵至 info@gpinvestment.com 或致電 (+852) 3628 3499。'] },
+      { h: '聯絡我們', body: ['如對本條款有任何疑問，請電郵至 kwongyl@gpgroup.ai 或致電 (+852) 3628 3499。'] },
     ],
     'zh-Hans': [
       { h: '接受条款', body: ['本网站由 GP Investment Group Limited（“GP Investment”或“我们”）运营。当您浏览或使用本网站，即表示您同意本使用条款。如您不同意，请勿使用本网站。'] },
@@ -1071,7 +1071,7 @@ const terms = {
       { h: '免责声明及责任限制', body: ['本网站按“现状”及“现有”基础提供。在法律许可的最大范围内，GP Investment 不作任何保证，亦不会就您使用或无法使用本网站或其任何资料而引致的任何损失或损害承担责任。'] },
       { h: '条款修订', body: ['我们可随时更新本页以修订本条款。如您在条款修订后继续使用本网站，即表示您接受经修订的条款。'] },
       { h: '管辖法律', body: ['本条款受香港特别行政区法律管辖。因本条款引起的任何争议，均受香港法院的非专属司法管辖权管辖。'] },
-      { h: '联系我们', body: ['如对本条款有任何疑问，请电邮至 info@gpinvestment.com 或致电 (+852) 3628 3499。'] },
+      { h: '联系我们', body: ['如对本条款有任何疑问，请电邮至 kwongyl@gpgroup.ai 或致电 (+852) 3628 3499。'] },
     ],
   },
 };

@@ -152,7 +152,7 @@ function jsonLd(locale, page) {
     },
     contactPoint: {
       '@type': 'ContactPoint', telephone: '+852-3628-3499', contactType: 'customer service',
-      email: 'info@gpinvestment.com', availableLanguage: ['en', 'zh-Hant', 'zh-Hans'],
+      email: 'kwongyl@gpgroup.ai', availableLanguage: ['en', 'zh-Hant', 'zh-Hans'],
     },
   };
   const blocks = [org];

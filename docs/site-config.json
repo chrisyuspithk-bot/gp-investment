@@ -60,7 +60,7 @@
     },
     "tel": "(+852) 3628 3499",
     "fax": "(+852) 3628 3498",
-    "email": "info@gpinvestment.com"
+    "email": "kwongyl@gpgroup.ai"
   },
   "form": {
     "fields": ["name", "company", "email", "phone", "interest", "message"],

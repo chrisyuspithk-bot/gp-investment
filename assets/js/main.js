@@ -118,19 +118,19 @@
         required: form.dataset.msgRequired || '請填寫此欄位',
         email: form.dataset.msgEmail || '請輸入有效的電郵地址',
         phone: form.dataset.msgPhone || '請輸入有效的電話號碼',
-        submitError: form.dataset.msgSubmitError || '提交時發生錯誤，請稍後再試，或直接電郵 info@gpinvestment.com。',
+        submitError: form.dataset.msgSubmitError || '提交時發生錯誤，請稍後再試，或直接電郵 kwongyl@gpgroup.ai。',
       },
       'zh-Hans': {
         required: form.dataset.msgRequired || '请填写此字段',
         email: form.dataset.msgEmail || '请输入有效的电邮地址',
         phone: form.dataset.msgPhone || '请输入有效的电话号码',
-        submitError: form.dataset.msgSubmitError || '提交时发生错误，请稍后再试，或直接电邮 info@gpinvestment.com。',
+        submitError: form.dataset.msgSubmitError || '提交时发生错误，请稍后再试，或直接电邮 kwongyl@gpgroup.ai。',
       },
       en: {
         required: form.dataset.msgRequired || 'Please fill in this field',
         email: form.dataset.msgEmail || 'Please enter a valid email address',
         phone: form.dataset.msgPhone || 'Please enter a valid phone number',
-        submitError: form.dataset.msgSubmitError || 'Something went wrong. Please try again later, or email info@gpinvestment.com directly.',
+        submitError: form.dataset.msgSubmitError || 'Something went wrong. Please try again later, or email kwongyl@gpgroup.ai directly.',
       },
     }[locale] || {};
 

@@ -10,9 +10,9 @@
 
 | Locale | Meta Title | Meta Description |
 |---|---|---|
-| zh-Hant | 聯絡我們 \| GP Investment Group Limited | 聯絡GP Investment Group Limited：香港灣仔港灣道6-8號瑞安中心19樓1906-07室，電話 (+852) 3628 3499，電郵 info@gpinvestment.com。歡迎查詢AI教育方案、企業AI方案及技術產品。 |
-| zh-Hans | 联系我们 \| GP Investment Group Limited | 联系GP Investment Group Limited：香港湾仔港湾道6-8号瑞安中心19楼1906-07室，电话 (+852) 3628 3499，电邮 info@gpinvestment.com。欢迎查询AI教育方案、企业AI方案及技术产品。 |
-| en | Contact Us \| GP Investment Group Limited | Contact GP Investment Group Limited: Unit 1906-07, 19/F, Shui On Centre, 6-8 Harbour Road, Wan Chai, Hong Kong · (+852) 3628 3499 · info@gpinvestment.com. Enquire about our AI education solutions, enterprise AI solutions, and technology products. |
+| zh-Hant | 聯絡我們 \| GP Investment Group Limited | 聯絡GP Investment Group Limited：香港灣仔港灣道6-8號瑞安中心19樓1906-07室，電話 (+852) 3628 3499，電郵 kwongyl@gpgroup.ai。歡迎查詢AI教育方案、企業AI方案及技術產品。 |
+| zh-Hans | 联系我们 \| GP Investment Group Limited | 联系GP Investment Group Limited：香港湾仔港湾道6-8号瑞安中心19楼1906-07室，电话 (+852) 3628 3499，电邮 kwongyl@gpgroup.ai。欢迎查询AI教育方案、企业AI方案及技术产品。 |
+| en | Contact Us \| GP Investment Group Limited | Contact GP Investment Group Limited: Unit 1906-07, 19/F, Shui On Centre, 6-8 Harbour Road, Wan Chai, Hong Kong · (+852) 3628 3499 · kwongyl@gpgroup.ai. Enquire about our AI education solutions, enterprise AI solutions, and technology products. |
 
 ---
 
@@ -38,19 +38,19 @@
 - **地址：** 香港灣仔港灣道6-8號瑞安中心19樓1906-07室
 - **電話：** (+852) 3628 3499
 - **傳真：** (+852) 3628 3498
-- **電郵：** info@gpinvestment.com
+- **電郵：** kwongyl@gpgroup.ai
 
 ### zh-Hans
 - **地址：** 香港湾仔港湾道6-8号瑞安中心19楼1906-07室
 - **电话：** (+852) 3628 3499
 - **传真：** (+852) 3628 3498
-- **电邮：** info@gpinvestment.com
+- **电邮：** kwongyl@gpgroup.ai
 
 ### en
 - **Address:** Unit 1906-07, 19/F, Shui On Centre, 6-8 Harbour Road, Wan Chai, Hong Kong
 - **Tel:** (+852) 3628 3499
 - **Fax:** (+852) 3628 3498
-- **Email:** info@gpinvestment.com
+- **Email:** kwongyl@gpgroup.ai
 
 > 備註 / 注 / Note: 地圖外掛（Google Maps 嵌入）為可選項目 — `<!-- IMG:TBD: 地圖/Map placeholder -->`
 
