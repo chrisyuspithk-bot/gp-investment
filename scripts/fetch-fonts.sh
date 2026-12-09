@@ -5,6 +5,7 @@ set -u
 cd "$(dirname "$0")/fonts" || exit 1
 base="https://raw.githubusercontent.com/google/fonts/main/ofl"
 curl -sL -o Sora.ttf "$base/sora/Sora%5Bwght%5D.ttf"
+curl -sL -o SpaceGrotesk.ttf "$base/spacegrotesk/SpaceGrotesk%5Bwght%5D.ttf"
 curl -sL -o Inter.ttf "$base/inter/Inter%5Bopsz%2Cwght%5D.ttf"
 curl -sL -o JetBrainsMono.ttf "$base/jetbrainsmono/JetBrainsMono%5Bwght%5D.ttf"
 curl -sL -o NotoSansTC.ttf "$base/notosanstc/NotoSansTC%5Bwght%5D.ttf"

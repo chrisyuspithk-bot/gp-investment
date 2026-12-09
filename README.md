@@ -1,8 +1,10 @@
 # GP Investment Group Limited — Corporate Website
 
-Production-ready, static-first, fully trilingual (繁體中文 / 简体中文 / English) marketing website for **GP Investment Group Limited** — a Hong Kong-headquartered AI R&D and enterprise digitalization company focused on Hong Kong's education sector and SMEs.
+Production-ready, static-first, fully trilingual (English · 繁體中文 · 简体中文 — **English is the default**) marketing website for **GP Investment Group Limited** — a Hong Kong-headquartered AI R&D and enterprise digitalization company focused on Hong Kong's education sector and SMEs.
 
 Plain HTML/CSS/JS. No runtime server, no framework, no build dependencies.
+
+**Visual language:** Web3 / crypto style. Near-black canvas, violet → blue → cyan neon gradients, glass cards with glowing borders, an animated hexagon token in the hero, a scrolling ticker of headline figures, and mono numerals. Fonts are Space Grotesk, Inter and JetBrains Mono, plus Noto Sans TC/SC for Chinese. All tokens live on `:root` in `assets/css/main.css`.
 
 ## Quick start
 
@@ -28,10 +30,11 @@ Deploy by serving the repo root with any static host (GitHub Pages, Cloudflare P
 │   ├── css/main.css       # design system (tokens on :root, see docs/2-design-system.md)
 │   ├── js/main.js         # nav, lang persistence, reveals, counters, form — vanilla JS
 │   └── img/               # logo.svg, favicon.svg/png, apple-touch-icon, og-{locale}.png
-├── index.html             # zh-Hant home (generated — do not edit by hand)
-├── about/ solutions/ patents/ opportunities/ contact/   # zh-Hant pages (generated)
+├── index.html             # English home (generated — do not edit by hand)
+├── about/ solutions/ patents/ opportunities/ contact/   # English pages (generated)
+├── zh-hant/ …             # Traditional Chinese pages (generated)
 ├── zh-hans/ …             # Simplified Chinese pages (generated)
-├── en/ …                  # English pages (generated)
+├── en/ …                  # legacy URLs — redirect stubs to the English pages at the root (generated)
 ├── 404.html               # trilingual 404 (generated)
 ├── sitemap.xml robots.txt # generated
 ├── scripts/
@@ -46,11 +49,13 @@ Deploy by serving the repo root with any static host (GitHub Pages, Cloudflare P
 
 | Locale | Code | Route | CJK face |
 |---|---|---|---|
-| Traditional Chinese (default) | `zh-Hant` | `/`, `/about/`, … | Noto Sans TC |
+| English (default, `x-default`) | `en` | `/`, `/about/`, … | — (Inter/Space Grotesk) |
+| Traditional Chinese | `zh-Hant` | `/zh-hant/…` | Noto Sans TC |
 | Simplified Chinese | `zh-Hans` | `/zh-hans/…` | Noto Sans SC |
-| English | `en` | `/en/…` | — (Inter/Sora) |
 
-Every page ships per-locale `<html lang>`, `<title>`, meta description, canonical, `hreflang` alternates (+ `x-default`), Open Graph (`og:locale` + per-locale OG image) and Twitter cards. The 繁/简/EN switcher keeps the visitor on the same page and persists the choice (`localStorage`); returning to the bare root later redirects to the stored locale's home. Only the active locale's CJK font is loaded — tiny `text=`-subset fonts cover the switcher glyphs (繁/简) and the 全民AI mentions on EN pages.
+The old English URLs under `/en/…` are kept as `noindex` redirect stubs to the matching root page, so links that were already shared still work.
+
+Every page ships per-locale `<html lang>`, `<title>`, meta description, canonical, `hreflang` alternates (+ `x-default`), Open Graph (`og:locale` + per-locale OG image) and Twitter cards. The EN/繁/简 switcher keeps the visitor on the same page and persists the choice (`localStorage`); returning to the bare root later redirects to the stored locale's home. Only the active locale's CJK font is loaded — tiny `text=`-subset fonts cover the switcher glyphs (繁/简) and the 全民AI mentions on EN pages.
 
 ## Contact form
 
@@ -94,21 +99,21 @@ python3 scripts/make-images.py   # writes assets/img/og-*.png, favicon-32x32.png
 - [x] Contact form select contains exactly the 7 options from `06-contact.md`, per locale
 
 **Design**
-- [x] Tokens match `2-design-system.md`: navy ink `#071126/#0B1E3A`, blue `#1D5BFF`, cyan `#22D3EE`, emerald `#10B981`, gold `#F0B429` (sparingly), slate neutrals
-- [x] Sora/Space Grotesk display, Inter body, JetBrains Mono numerals (`tabular-nums`), Noto Sans TC/SC for CJK
-- [x] Signature sections: sticky translucent header (inverts on scroll), dark gradient+grid hero, 4-stat metrics band with count-up, numbered 01/02/03 pillar cards, partner strip with TBD tile, timeline, bento solution grids, patent table, market data cards, CTA bands, dark 4-column footer with gold-accent monogram
+- [x] Crypto palette (supersedes the original `2-design-system.md` colours): canvas `#05060B`, violet `#8B5CF6`, blue `#3B82F6`, cyan `#22D3EE`, mint `#34F5A4` (education accent / ▲ ticks), amber `#FBBF24` (patents), muted text `#8A90AD`
+- [x] Space Grotesk display, Inter body, JetBrains Mono numerals (`tabular-nums`), Noto Sans TC/SC for CJK
+- [x] Signature sections: sticky glass header with pill nav, aurora + perspective-grid hero with animated hexagon token and orbit rings, scrolling figures ticker, 4-stat metrics band with count-up, numbered 01/02/03 pillar cards, partner strip with TBD tile, timeline, bento solution grids, patent table, market data cards, CTA bands, dark 4-column footer with neon hairline
 - [x] Motion: fade-up reveals via IntersectionObserver (staggered, once), 240–480 ms `cubic-bezier(0.22,1,0.36,1)`, count-up 800 ms
 
 **Responsive** (verified via headless Chromium screenshots)
 - [x] 375px: single column, hamburger menu (slide-in, ESC closes, `aria-expanded`), tables in horizontal scroll wrappers
 - [x] 768px: 2-col grids, hero visual appears
-- [x] 1024/1440px: 3-col pillars, 4-col metrics with dividers, max-width 1200px (hero 1440px)
+- [x] 1024/1440px: 3-col pillars, 4-col metrics with dividers, max-width 1200px (hero 1320px)
 
 **Accessibility (WCAG 2.1 AA)**
 - [x] Skip-to-content link; `header/nav/main/footer` landmarks; one `h1` per page
-- [x] Visible focus rings (blue on light, white on dark); `aria-current="page"` on active nav; `aria-label`s on icon-only controls; tables have `<caption>`
-- [x] Contrast per design-system §2.4 (ink on white 16.8:1, blue 4.9:1, white on blue 4.9:1); touch targets ≥44px
-- [x] `prefers-reduced-motion: reduce` disables all animation; form errors linked with `aria-describedby`, `aria-invalid`, focus moves to first invalid field, success uses `role="status"`
+- [x] Visible cyan focus rings; `aria-current="page"` on active nav; `aria-label`s on icon-only controls; tables have `<caption>`
+- [x] Contrast on `#05060B`: body text 10.4:1, muted 6.4:1, cyan links 11.2:1; white on button gradient ≥5.2:1 (`--grad-btn`); touch targets ≥44px
+- [x] `prefers-reduced-motion: reduce` disables all animation (token, rings, ticker — the ticker becomes a static wrapped list); form errors linked with `aria-describedby`, `aria-invalid`, focus moves to first invalid field, success uses `role="status"`
 
 **SEO**
 - [x] `sitemap.xml` — all 18 URLs with `xhtml:link` hreflang alternates + `lastmod`

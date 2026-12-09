@@ -8,12 +8,12 @@
 const BASE_URL = 'https://www.gpinvestment.com'; // TBD: confirm production domain before launch
 
 const LOCALES = [
+  { code: 'en', label: 'English', short: 'EN', ogLocale: 'en_US', cjkFont: null },
   { code: 'zh-Hant', label: '繁體中文', short: '繁', ogLocale: 'zh_HK', cjkFont: 'Noto+Sans+TC:wght@400;500;700' },
   { code: 'zh-Hans', label: '简体中文', short: '简', ogLocale: 'zh_CN', cjkFont: 'Noto+Sans+SC:wght@400;500;700' },
-  { code: 'en', label: 'English', short: 'EN', ogLocale: 'en_US', cjkFont: null },
 ];
 
-// Route slugs per page (locale prefix handled by build.js: zh-Hant at root, zh-hans/, en/)
+// Route slugs per page (locale prefix handled by build.js: en (default) at root, zh-hant/, zh-hans/)
 const PAGES = ['home', 'about', 'solutions', 'patents', 'opportunities', 'contact'];
 const SLUGS = { home: '', about: 'about/', solutions: 'solutions/', patents: 'patents/', opportunities: 'opportunities/', contact: 'contact/' };
 
@@ -244,6 +244,33 @@ const home = {
         { name: 'Hong Kong Polytechnic University', role: 'Joint R&D' },
         { name: 'OrchardTech Greenova Group', role: 'Parent Company · Resource Synergy' },
         { name: 'Quality Education Fund', role: 'Policy Alignment' },
+      ],
+    },
+  },
+  /* Scrolling ticker band under the home hero — figures restated from this file only. */
+  ticker: {
+    'zh-Hant': {
+      aria: '核心數據速覽',
+      items: [
+        { sym: '核心專利', val: '12' }, { sym: '已獲授權', val: '2' }, { sym: '優質教育基金', val: 'HK$20億' },
+        { sym: '『智』啟學教', val: 'HK$5億' }, { sym: '每校撥款', val: 'HK$50萬' }, { sym: '覆蓋學校', val: '1,000+' },
+        { sym: '中小企扶持', val: 'HK$3億' }, { sym: '全民AI培訓', val: 'HK$5,000萬' }, { sym: '香港中小企', val: '340,000+' },
+      ],
+    },
+    'zh-Hans': {
+      aria: '核心数据速览',
+      items: [
+        { sym: '核心专利', val: '12' }, { sym: '已获授权', val: '2' }, { sym: '优质教育基金', val: 'HK$20亿' },
+        { sym: '『智』启学教', val: 'HK$5亿' }, { sym: '每校拨款', val: 'HK$50万' }, { sym: '覆盖学校', val: '1,000+' },
+        { sym: '中小企扶持', val: 'HK$3亿' }, { sym: '全民AI培训', val: 'HK$5,000万' }, { sym: '香港中小企', val: '340,000+' },
+      ],
+    },
+    en: {
+      aria: 'Key figures at a glance',
+      items: [
+        { sym: 'PATENTS', val: '12' }, { sym: 'GRANTED', val: '2' }, { sym: 'QEF', val: 'HK$2B' },
+        { sym: 'AI SCHEME', val: 'HK$500M' }, { sym: 'PER SCHOOL', val: 'HK$500K' }, { sym: 'SCHOOLS', val: '1,000+' },
+        { sym: 'SME SUPPORT', val: 'HK$300M' }, { sym: 'AI TRAINING', val: 'HK$50M' }, { sym: 'HK SMEs', val: '340,000+' },
       ],
     },
   },

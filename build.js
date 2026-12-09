@@ -1,7 +1,8 @@
 /**
  * GP Investment Group Limited — zero-dependency static site generator.
  * Usage: node build.js
- * Output: 18 pages (6 pages x 3 locales) + 404.html + sitemap.xml + robots.txt at repo root.
+ * Output: 18 pages (6 pages x 3 locales) + 404.html + sitemap.xml + robots.txt at repo root,
+ *         plus redirect stubs at the legacy /en/… URLs (English is now the default at /).
  */
 'use strict';
 
@@ -11,7 +12,8 @@ const C = require('./content.js');
 
 const ROOT = __dirname;
 const LOCALES = C.LOCALES.map((l) => l.code);
-const LOCALE_PREFIX = { 'zh-Hant': '/', 'zh-Hans': '/zh-hans/', en: '/en/' };
+const DEFAULT_LOCALE = 'en';
+const LOCALE_PREFIX = { en: '/', 'zh-Hant': '/zh-hant/', 'zh-Hans': '/zh-hans/' };
 const OG_FILE = { 'zh-Hant': 'og-zh-hant.png', 'zh-Hans': 'og-zh-hans.png', en: 'og-en.png' };
 
 /* ---------------- helpers ---------------- */
@@ -24,7 +26,7 @@ function urlFor(locale, page) {
    works from a domain root (custom domain) and from a sub-path (GitHub Pages
    project site) without rebuilding. */
 function depthOf(locale, page) {
-  return (locale === 'zh-Hant' ? 0 : 1) + (page === 'home' ? 0 : 1);
+  return (locale === DEFAULT_LOCALE ? 0 : 1) + (page === 'home' ? 0 : 1);
 }
 function relFor(fromLocale, fromPage, toAbsPath) {
   const t = toAbsPath.replace(/^\//, '');
@@ -87,13 +89,14 @@ function icon(name, cls) {
 /* ---------------- logo ---------------- */
 
 function logoSvg(id, monoCls) {
-  // GP monogram: rounded square, blue gradient -> cyan, white GP
+  // GP token mark: neon hexagon (violet -> cyan) with dark core and GP monogram
   return `<svg class="logo-mark" viewBox="0 0 44 44" role="img" aria-hidden="true" focusable="false">
     <defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#1D5BFF"/><stop offset="1" stop-color="#22D3EE"/>
+      <stop offset="0" stop-color="#8B5CF6"/><stop offset="0.55" stop-color="#3B82F6"/><stop offset="1" stop-color="#22D3EE"/>
     </linearGradient></defs>
-    <rect width="44" height="44" rx="11" fill="url(#${id})"/>
-    <text x="22" y="28.5" text-anchor="middle" font-family="Sora,'Space Grotesk',sans-serif" font-size="17" font-weight="800" fill="#fff" letter-spacing="0.5">GP</text>
+    <path d="M22 2.5 39 12.25v19.5L22 41.5 5 31.75v-19.5Z" fill="url(#${id})"/>
+    <path d="M22 6.8 35.3 14.4v15.2L22 37.2 8.7 29.6V14.4Z" fill="#05060B"/>
+    <text x="22" y="27" text-anchor="middle" font-family="'Space Grotesk',Inter,sans-serif" font-size="13" font-weight="700" fill="#fff" letter-spacing="0.3">GP</text>
   </svg>`;
 }
 function logo(locale, page, id) {
@@ -106,7 +109,7 @@ function logo(locale, page, id) {
 /* ---------------- head / chrome ---------------- */
 
 function fontsUrl(locale) {
-  const fam = ['family=Sora:wght@600;700;800', 'family=Inter:wght@400;500;600;700', 'family=JetBrains+Mono:wght@500;600;700'];
+  const fam = ['family=Space+Grotesk:wght@500;600;700', 'family=Inter:wght@400;500;600;700', 'family=JetBrains+Mono:wght@400;500;600;700'];
   const loc = C.LOCALES.find((l) => l.code === locale);
   if (loc.cjkFont) fam.push(`family=${loc.cjkFont}`);
   return `https://fonts.googleapis.com/css2?${fam.join('&')}&display=swap`;
@@ -128,7 +131,7 @@ function extraFontLinks(locale) {
 
 function hreflangLinks(page) {
   return LOCALES.map((l) => `  <link rel="alternate" hreflang="${l}" href="${C.BASE_URL}${urlFor(l, page)}">`).join('\n') +
-    `\n  <link rel="alternate" hreflang="x-default" href="${C.BASE_URL}${urlFor('zh-Hant', page)}">`;
+    `\n  <link rel="alternate" hreflang="x-default" href="${C.BASE_URL}${urlFor(DEFAULT_LOCALE, page)}">`;
 }
 
 function jsonLd(locale, page) {
@@ -144,7 +147,7 @@ function jsonLd(locale, page) {
     },
     contactPoint: {
       '@type': 'ContactPoint', telephone: '+852-3628-3499', contactType: 'customer service',
-      email: 'info@gpinvestment.com', availableLanguage: ['zh-Hant', 'zh-Hans', 'en'],
+      email: 'info@gpinvestment.com', availableLanguage: ['en', 'zh-Hant', 'zh-Hans'],
     },
   };
   const blocks = [org];
@@ -192,7 +195,7 @@ ${others.map((o) => `  <meta property="og:locale:alternate" content="${o}">`).jo
   <meta name="twitter:title" content="${esc(meta.title)}">
   <meta name="twitter:description" content="${esc(meta.description)}">
   <meta name="twitter:image" content="${ogImage}">
-  <meta name="theme-color" content="#071126">
+  <meta name="theme-color" content="#05060B">
   <link rel="icon" href="${assetFor(locale, page, 'assets/img/favicon.svg')}" type="image/svg+xml">
   <link rel="icon" href="${assetFor(locale, page, 'assets/img/favicon-32x32.png')}" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="${assetFor(locale, page, 'assets/img/apple-touch-icon.png')}">
@@ -314,12 +317,24 @@ function sectionHead(data, opts = {}) {
       </div>`;
 }
 
-function heroCompact(locale, h) {
+function heroCompact(locale, h, page) {
   return `    <section class="hero hero-compact" id="s1-hero">
       <div class="container hero-inner">
+        <p class="hero-crumb num" data-reveal>GP://${C.SLUGS[page].replace('/', '') || 'home'}</p>
         <h1 data-reveal>${h.h1}</h1>
         <p class="hero-sub" data-reveal>${h.sub}</p>
       </div>
+    </section>`;
+}
+
+/* Crypto-style scrolling "ticker" of the company's real headline figures.
+   The list is duplicated so the CSS marquee loops seamlessly; the copy is
+   aria-hidden so screen readers hear each item once. */
+function tickerBand(locale) {
+  const t = C.home.ticker[locale];
+  const items = (hidden) => t.items.map((x) => `<li class="tick"${hidden ? ' aria-hidden="true"' : ''}><span class="tick-sym">${x.sym}</span><span class="tick-val num">${x.val}</span><span class="tick-up" aria-hidden="true">▲</span></li>`).join('');
+  return `    <section class="ticker" aria-label="${t.aria}">
+      <ul class="ticker-track">${items(false)}${items(true)}</ul>
     </section>`;
 }
 
@@ -379,7 +394,7 @@ function renderHome(locale) {
   const main = `    <section class="hero hero-home" id="s1-hero">
       <div class="hero-frame container">
         <div class="hero-inner">
-          <p class="overline overline-dark" data-reveal>${h.overline}</p>
+          <p class="hero-pill" data-reveal><span class="pulse-dot" aria-hidden="true"></span>${h.overline}</p>
           <h1 data-reveal>${h.h1[0]}<br><span class="hero-grad">${h.h1[1]}</span></h1>
           <p class="hero-sub" data-reveal>${h.sub}</p>
           <div class="hero-ctas" data-reveal>
@@ -388,12 +403,21 @@ function renderHome(locale) {
           </div>
         </div>
         <div class="hero-visual" aria-hidden="true">
-          <div class="hero-orb"></div>
+          <div class="token-stage">
+            <div class="token-ring token-ring-1"><span class="ring-node"></span></div>
+            <div class="token-ring token-ring-2"><span class="ring-node"></span></div>
+            <div class="token-ring token-ring-3"><span class="ring-node"></span></div>
+            <div class="token-coin">
+              <div class="token-face">${logoSvg('lg-coin')}</div>
+            </div>
+          </div>
           <div class="hero-chip-row"><span class="hero-chip">RAG</span><span class="hero-chip">AI</span><span class="hero-chip">LLM</span></div>
-          <div class="hero-card num"><span class="hero-card-big">12</span><span class="hero-card-small">${m.items[0].label}</span></div>
+          <div class="hero-card hero-card-a num"><span class="hero-card-big">${m.items[0].n}</span><span class="hero-card-small">${m.items[0].label}</span><span class="hero-card-spark"></span></div>
+          <div class="hero-card hero-card-b num"><span class="hero-card-big">${m.items[3].prefix || ''}${m.items[3].n}${m.items[3].suffix || ''}</span><span class="hero-card-small">${m.items[3].label}</span></div>
         </div>
       </div>
     </section>
+${tickerBand(locale)}
     <section class="section metrics-band" id="s2-metrics">
       <div class="container">
 ${sectionHead(m, { center: true })}
@@ -443,7 +467,7 @@ function renderAbout(locale) {
             <span class="timeline-year num">${t.year}</span>
             <p class="timeline-text">${t.text}</p>
           </li>`).join('');
-  const main = `${heroCompact(locale, d.hero[locale])}
+  const main = `${heroCompact(locale, d.hero[locale], 'about')}
     <section class="section" id="s2-profile">
       <div class="container">
         <div class="profile-grid">
@@ -536,7 +560,7 @@ function renderSolutions(locale) {
             <h3>${p.title}</h3>
             <p>${p.desc}</p>
           </article>`).join('');
-  const main = `${heroCompact(locale, d.hero[locale])}
+  const main = `${heroCompact(locale, d.hero[locale], 'solutions')}
 ${solutionSection(locale, d.education[locale], 's2-education', 'green')}
 ${solutionSection(locale, d.enterprise[locale], 's3-enterprise', 'blue')}
     <section class="section" id="s4-products">
@@ -576,6 +600,7 @@ function renderPatents(locale) {
   const main = `    <section class="hero hero-compact" id="s1-hero">
       <div class="container hero-inner hero-patents">
         <div>
+          <p class="hero-crumb num" data-reveal>GP://patents</p>
           <h1 data-reveal>${h.h1}</h1>
           <p class="hero-sub" data-reveal>${h.sub}</p>
         </div>
@@ -645,7 +670,7 @@ function renderOpportunities(locale) {
                 <td class="num">${r[2]}</td>
                 <td>${r[3]}</td>
               </tr>`).join('');
-  const main = `${heroCompact(locale, d.hero[locale])}
+  const main = `${heroCompact(locale, d.hero[locale], 'opportunities')}
     <section class="section" id="s2-intro">
       <div class="container">
         <div class="intro-block" data-reveal>
@@ -723,7 +748,7 @@ function renderContact(locale) {
   const ct = C.CONTACT;
   const cl = u.contactLabels;
   const options = f.options.map((o) => `            <option value="${esc(o)}">${o}</option>`).join('\n');
-  const main = `${heroCompact(locale, d.hero[locale])}
+  const main = `${heroCompact(locale, d.hero[locale], 'contact')}
     <section class="section" id="s2-info">
       <div class="container">
         <p class="overline" data-reveal>${d.section[locale]}</p>
@@ -802,31 +827,31 @@ function render404() {
     return `        <section class="nf-locale" lang="${l}">
           <h2>${u.notFound.title}</h2>
           <p>${u.notFound.body}</p>
-          <a class="btn btn-secondary" href="${relFor('zh-Hant', 'home', urlFor(l, 'home'))}" hreflang="${l}">${u.notFound.back} ${icon('arrow', 'icon-arrow')}</a>
+          <a class="btn btn-secondary" href="${relFor(DEFAULT_LOCALE, 'home', urlFor(l, 'home'))}" hreflang="${l}">${u.notFound.back} ${icon('arrow', 'icon-arrow')}</a>
         </section>`;
   }).join('\n');
   /* 404 pages are served at the (arbitrary-depth) URL that was not found, so
      relative asset links can miss on deep paths. This minimal inline fallback
      keeps the message legible even when main.css fails to load. */
   const fallbackCss = `  <style>
-    body{margin:0;background:#071126;color:#E8EEF7;font-family:Inter,'Noto Sans TC',system-ui,sans-serif}
+    body{margin:0;background:#05060B;color:#E7E9F3;font-family:Inter,'Noto Sans TC',system-ui,sans-serif}
     .nf-hero{min-height:70vh;display:flex;align-items:center;text-align:center}
     .nf-hero a{color:#7FB3FF}
-    .nf-code{font-size:clamp(5rem,18vw,9rem);font-weight:800;color:#1D5BFF;margin:0}
+    .nf-code{font-size:clamp(5rem,18vw,9rem);font-weight:800;color:#8B5CF6;margin:0}
     .nf-locale{margin:2rem auto;max-width:36rem}
   </style>
 </head>`;
-  const headBlock = head('zh-Hant', 'home', {
+  const headBlock = head(DEFAULT_LOCALE, 'home', {
     title: '404 | GP Investment Group Limited',
     description: '404 — Page not found | 找不到頁面 | 找不到页面',
   }).replace(`<link rel="canonical" href="${C.BASE_URL}/">`, '<meta name="robots" content="noindex, follow">')
     .replace(/  <link rel="alternate"[^\n]*\n/g, '')
     .replace('</head>', fallbackCss);
   return `<!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="en">
 ${headBlock}
 <body data-page="404">
-${header('zh-Hant', 'home')}
+${header(DEFAULT_LOCALE, 'home')}
   <main id="main">
     <section class="hero hero-compact nf-hero">
       <div class="container hero-inner">
@@ -835,8 +860,8 @@ ${blocks}
       </div>
     </section>
   </main>
-${footer('zh-Hant', 'home')}
-  <script src="${assetFor('zh-Hant', 'home', 'assets/js/main.js')}" defer></script>
+${footer(DEFAULT_LOCALE, 'home')}
+  <script src="${assetFor(DEFAULT_LOCALE, 'home', 'assets/js/main.js')}" defer></script>
 </body>
 </html>
 `;
@@ -853,7 +878,7 @@ function renderSitemap() {
       urls.push(`  <url>
     <loc>${C.BASE_URL}${urlFor(l, page)}</loc>
 ${alternates}
-      <xhtml:link rel="alternate" hreflang="x-default" href="${C.BASE_URL}${urlFor('zh-Hant', page)}"/>
+      <xhtml:link rel="alternate" hreflang="x-default" href="${C.BASE_URL}${urlFor(DEFAULT_LOCALE, page)}"/>
     <lastmod>${today}</lastmod>
   </url>`);
     }
@@ -884,6 +909,26 @@ for (const page of C.PAGES) {
   }
 }
 write(path.join(ROOT, '404.html'), render404());
+/* Legacy /en/… URLs (English used to live there) → redirect to the new root. */
+for (const page of C.PAGES) {
+  const rel = '../'.repeat(1 + (page === 'home' ? 0 : 1)) + (C.SLUGS[page] || './');
+  const abs = C.BASE_URL + urlFor(DEFAULT_LOCALE, page);
+  write(path.join(ROOT, 'en', C.SLUGS[page], 'index.html'), `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting… | GP Investment Group Limited</title>
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="${abs}">
+  <meta http-equiv="refresh" content="0; url=${rel}">
+  <script>location.replace(${JSON.stringify(rel)} + location.hash);</script>
+</head>
+<body style="background:#05060B;color:#E7E9F3;font-family:Inter,system-ui,sans-serif">
+  <p><a href="${rel}" style="color:#22D3EE">Continue to GP Investment Group Limited →</a></p>
+</body>
+</html>
+`);
+}
 write(path.join(ROOT, 'sitemap.xml'), renderSitemap());
 write(path.join(ROOT, 'robots.txt'), renderRobots());
 console.log('Done.');
