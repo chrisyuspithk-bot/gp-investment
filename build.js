@@ -121,12 +121,12 @@ function fontsUrl(locale) {
 }
 
 /* Glyphs needed from the *other* CJK face on each page: the language switcher
-   shows 繁/简 everywhere, and EN content mentions 全民AI. Tiny text-subsets
+   shows 繁/简 everywhere. Tiny text-subsets
    (a few KB) keep the "load only the active CJK face" rule intact. */
 const EXTRA_FONT_LINKS = {
   'zh-Hant': ['family=Noto+Sans+SC:wght@600&text=%E7%AE%80'],
   'zh-Hans': ['family=Noto+Sans+TC:wght@600&text=%E7%B9%81'],
-  en: ['family=Noto+Sans+TC:wght@400;600&text=%E7%B9%81%E5%85%A8%E6%B0%91', 'family=Noto+Sans+SC:wght@600&text=%E7%AE%80'],
+  en: ['family=Noto+Sans+TC:wght@600&text=%E7%B9%81', 'family=Noto+Sans+SC:wght@600&text=%E7%AE%80'],
 };
 function extraFontLinks(locale) {
   return EXTRA_FONT_LINKS[locale]

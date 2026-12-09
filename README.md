@@ -57,7 +57,7 @@ Deploy by serving the repo root with any static host (GitHub Pages, Cloudflare P
 
 The old English URLs under `/en/…` are kept as `noindex` redirect stubs to the matching root page, so links that were already shared still work.
 
-Every page ships per-locale `<html lang>`, `<title>`, meta description, canonical, `hreflang` alternates (+ `x-default`), Open Graph (`og:locale` + per-locale OG image) and Twitter cards. The EN/繁/简 switcher (header and mobile menu) keeps the visitor on the same page and persists the choice (`localStorage`); returning to the bare root later redirects to the stored locale's home. Only the active locale's CJK font is loaded — tiny `text=`-subset fonts cover the switcher glyphs (繁/简) and the 全民AI mentions on EN pages.
+Every page ships per-locale `<html lang>`, `<title>`, meta description, canonical, `hreflang` alternates (+ `x-default`), Open Graph (`og:locale` + per-locale OG image) and Twitter cards. The EN/繁/简 switcher (header and mobile menu) keeps the visitor on the same page and persists the choice (`localStorage`); returning to the bare root later redirects to the stored locale's home. Only the active locale's CJK font is loaded — tiny `text=`-subset fonts cover the switcher glyphs (繁/简).
 
 ## Contact form
 

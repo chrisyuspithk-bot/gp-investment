@@ -224,7 +224,7 @@ const home = {
         { n: 12, label: 'Core Technology Patents', sub: 'Filed' },
         { n: 2, label: 'Target Markets', sub: 'Hong Kong Education · SMEs' },
         { n: 3, label: 'Core Solutions', sub: 'AI On-Premise · RAG Knowledge Base · AI Teaching/<wbr>Admin/<wbr>Business Apps' },
-        { n: 2, prefix: 'HK$', suffix: 'B', label: 'Market Opportunities', sub: 'QEF HK$2B · 全民AI HK$300M Support' },
+        { n: 2, prefix: 'HK$', suffix: 'B', label: 'Market Opportunities', sub: 'QEF HK$2B · AI for All HK$300M Support' },
       ],
     },
   },
@@ -423,7 +423,7 @@ const about = {
         { year: '2023', text: 'First AI prototype system developed; patent portfolio initiated' },
         { year: '2024', text: '12 patents filed cumulatively; partnership with PolyU established' },
         { year: '2025', text: 'AI education solutions launched; business expanded to SMEs' },
-        { year: '2026', text: 'Deep involvement in Group\'s AI Green Smart Building project; full alignment with QEF and 全民AI policies' },
+        { year: '2026', text: 'Deep involvement in Group\'s AI Green Smart Building project; full alignment with QEF and AI for All policies' },
       ],
     },
   },
@@ -703,14 +703,14 @@ const opportunities = {
       description: '香港优质教育基金预留20亿港元推进校本AI教育，每所成功申请的学校可获一次性50万港元拨款；政府另拨款3亿港元支援中小企数码转型。GP Investment 以AI本地部署、RAG知识库及AI教学/行政方案精准把握政策红利。',
     },
     en: {
-      title: 'Market Opportunities | GP Investment Group Limited — QEF HK$2B · 全民AI',
+      title: 'Market Opportunities | GP Investment Group Limited — QEF HK$2B · AI for All',
       description: 'The Quality Education Fund has reserved HK$2 billion for school-based AI education, with each successful school eligible for a one-off HK$500,000 grant; the government also allocated HK$300 million for SME digital transformation. GP Investment is positioned to capture this policy-driven wave.',
     },
   },
   hero: {
     'zh-Hant': { h1: '市場機遇', sub: '優質教育基金20億 · 全民AI — 香港AI市場的歷史性機遇。' },
     'zh-Hans': { h1: '市场机遇', sub: '优质教育基金20亿 · 全民AI — 香港AI市场历史性机遇。' },
-    en: { h1: 'Market Opportunities', sub: 'QEF HK$2B · 全民AI — a historic opportunity in Hong Kong\'s AI market.' },
+    en: { h1: 'Market Opportunities', sub: 'QEF HK$2B · AI for All — a historic opportunity in Hong Kong\'s AI market.' },
   },
   intro: {
     'zh-Hant': {
@@ -796,12 +796,12 @@ const opportunities = {
       gpBody: 'GP Investment 的企业AI解决方案（AI算力本地部署、RAG知识库建立、内部AI应用）精准对焦中小企业数字化转型需求，是政府扶持政策的理想技术合作伙伴。',
     },
     en: {
-      overline: '03 · Opportunity 2', heading: '全民AI · HK$300M SME Support',
-      narrative: 'The Hong Kong government has launched an optimized "Digital Transformation Support Pilot Programme" with <strong>HK$300 million</strong> in funding to support SMEs in adopting AI and cybersecurity digital solutions. An additional <strong>HK$50 million</strong> has been allocated for "全民AI Training," inviting public organizations to partner with technology companies and tertiary institutions to organize AI application learning courses.',
+      overline: '03 · Opportunity 2', heading: 'AI for All · HK$300M SME Support',
+      narrative: 'The Hong Kong government has launched an optimized "Digital Transformation Support Pilot Programme" with <strong>HK$300 million</strong> in funding to support SMEs in adopting AI and cybersecurity digital solutions. An additional <strong>HK$50 million</strong> has been allocated for "AI for All Training," inviting public organizations to partner with technology companies and tertiary institutions to organize AI application learning courses.',
       dataLabel: 'Key Data',
       data: [
         { n: 300, prefix: 'HK$', suffix: 'M', label: 'For SME AI solution support' },
-        { n: 50, prefix: 'HK$', suffix: 'M', label: 'For 全民AI training' },
+        { n: 50, prefix: 'HK$', suffix: 'M', label: 'For "AI for All" training' },
         { n: 340000, prefix: 'Over ', label: 'SMEs covered across Hong Kong' },
       ],
       gpTitle: 'GP Investment\'s Opportunity',
