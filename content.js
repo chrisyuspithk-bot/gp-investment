@@ -154,7 +154,8 @@ const home = {
       h1: ['AI研發驅動', '教育及中小企業數碼化賦能'],
       sub: 'GP Investment Group Limited 專注於AI技術研發與企業數碼化解決方案。聚焦 <strong>香港學界與中小企業</strong> 兩大核心市場，提供AI算力本地部署、RAG知識庫建立及AI教學/行政/商業應用方案。以 <strong>12項核心技術專利</strong> 為壁壘，助力香港AI普及浪潮。',
       overlineShort: '香港AI研發',
-      subShort: '香港學界與中小企業的AI本地部署及RAG方案。',
+      subShort: '為香港學界與中小企業提供AI算力本地部署、RAG知識庫及AI應用方案。',
+      proof: ['12項核心技術專利', '與香港理工大學聯合研發', '對接優質教育基金20億港元'],
       ctaPrimary: '探索AI方案', ctaSecondary: '市場機遇',
     },
     'zh-Hans': {
@@ -162,7 +163,8 @@ const home = {
       h1: ['AI研发驱动', '教育及中小企业数字化赋能'],
       sub: 'GP Investment Group Limited 专注于AI技术研发与企业数字化解决方案。聚焦 <strong>香港学界与中小企业</strong> 两大核心市场，提供AI算力本地部署、RAG知识库建立及AI教学/行政/商业应用方案。以 <strong>12项核心技术专利</strong> 为壁垒，助力香港AI普及浪潮。',
       overlineShort: '香港AI研发',
-      subShort: '香港学界与中小企业的AI本地部署及RAG方案。',
+      subShort: '为香港学界与中小企业提供AI算力本地部署、RAG知识库及AI应用方案。',
+      proof: ['12项核心技术专利', '与香港理工大学联合研发', '对接优质教育基金20亿港元'],
       ctaPrimary: '探索AI方案', ctaSecondary: '市场机遇',
     },
     en: {
@@ -170,7 +172,8 @@ const home = {
       h1: ['AI-Driven R&D', 'Digital Empowerment for Education & SMEs'],
       sub: 'GP Investment Group Limited specializes in AI technology R&D and enterprise digital solutions. Focusing on Hong Kong\'s <strong>education and SME</strong> sectors, we provide AI on-premise deployment, RAG knowledge base construction, and AI-powered teaching/administrative/business application solutions. With <strong>12 core technology patents</strong> as our moat, we empower Hong Kong\'s AI adoption wave.',
       overlineShort: 'Hong Kong AI R&D',
-      subShort: 'On-premise AI and RAG for Hong Kong schools and SMEs.',
+      subShort: 'On-premise AI, RAG knowledge bases and AI apps for Hong Kong schools and SMEs.',
+      proof: ['12 core technology patents', 'Joint R&D with PolyU', 'Aligned with the HK$2B Quality Education Fund'],
       h1Short: 'for Education & SMEs',
       ctaPrimary: 'Explore AI Solutions', ctaSecondary: 'Market Opportunities',
     },
@@ -199,7 +202,7 @@ const home = {
       items: [
         { n: 12, label: 'Core Technology Patents', sub: 'Filed' },
         { n: 2, label: 'Target Markets', sub: 'Hong Kong Education · SMEs' },
-        { n: 3, label: 'Core Solutions', sub: 'AI On-Premise · RAG Knowledge Base · AI Teaching/Admin/Business Apps' },
+        { n: 3, label: 'Core Solutions', sub: 'AI On-Premise · RAG Knowledge Base · AI Teaching/<wbr>Admin/<wbr>Business Apps' },
         { n: 2, prefix: 'HK$', suffix: 'B', label: 'Market Opportunities', sub: 'QEF HK$2B · 全民AI HK$300M Support' },
       ],
     },
@@ -208,25 +211,25 @@ const home = {
     'zh-Hant': {
       overline: '三大業務板塊', heading: '學界 · 企業 · 研發', lead: '以自主技術為核心，服務香港兩大核心市場。',
       items: [
-        { num: '01', accent: 'green', icon: 'cap', title: '學界AI方案', descShort: '學校AI本地部署、RAG知識庫及教學應用。', desc: '為香港中小學及大專院校提供AI算力本地部署、RAG知識庫建立、AI輔助教學及行政自動化處理方案。緊握優質教育基金20億港元校本AI教育項目的市場機遇。', page: 'solutions', anchor: 's2-education' },
-        { num: '02', accent: 'blue', icon: 'briefcase', title: '企業AI方案', descShort: '中小企AI本地部署、RAG知識庫及商業應用。', desc: '為香港中小企業提供AI算力本地部署、RAG知識庫建立及企業內部多元化AI應用方案。配合政府「數碼轉型支援先導計劃」3億港元扶持政策，助力企業智能化升級。', page: 'solutions', anchor: 's3-enterprise' },
-        { num: '03', accent: 'gold', icon: 'flask', title: '技術研發與專利', descShort: '累計申請12項AI核心技術專利。', desc: '持續投入AI核心技術研發，累計申請12項專利，構建堅實的技術壁壘與持續創新能力。', page: 'patents', anchor: '' },
+        { num: '01', accent: 'green', icon: 'cap', title: '學界AI方案', descShort: '為香港中小學及大專院校而設。', points: ['AI算力本地部署', 'RAG知識庫建立', 'AI輔助教學及行政自動化'], fact: '優質教育基金 20億港元機遇', desc: '為香港中小學及大專院校提供AI算力本地部署、RAG知識庫建立、AI輔助教學及行政自動化處理方案。緊握優質教育基金20億港元校本AI教育項目的市場機遇。', page: 'solutions', anchor: 's2-education' },
+        { num: '02', accent: 'blue', icon: 'briefcase', title: '企業AI方案', descShort: '為香港中小企業而設。', points: ['AI算力本地部署', 'RAG知識庫建立', '企業內部多元化AI應用'], fact: '數碼轉型支援先導計劃 3億港元', desc: '為香港中小企業提供AI算力本地部署、RAG知識庫建立及企業內部多元化AI應用方案。配合政府「數碼轉型支援先導計劃」3億港元扶持政策，助力企業智能化升級。', page: 'solutions', anchor: 's3-enterprise' },
+        { num: '03', accent: 'gold', icon: 'flask', title: '技術研發與專利', descShort: '持續投入AI核心技術研發。', points: ['AI核心技術自主研發', '與香港理工大學聯合研發', '技術壁壘與持續創新'], fact: '累計申請 12項專利', desc: '持續投入AI核心技術研發，累計申請12項專利，構建堅實的技術壁壘與持續創新能力。', page: 'patents', anchor: '' },
       ],
     },
     'zh-Hans': {
       overline: '三大业务板块', heading: '学界 · 企业 · 研发', lead: '以自主技术为核心，服务香港两大核心市场。',
       items: [
-        { num: '01', accent: 'green', icon: 'cap', title: '学界AI方案', descShort: '学校AI本地部署、RAG知识库及教学应用。', desc: '为香港中小学及大专院校提供AI算力本地部署、RAG知识库建立、AI辅助教学及行政自动化处理方案。紧握优质教育基金20亿港元校本AI教育项目的市场机遇。', page: 'solutions', anchor: 's2-education' },
-        { num: '02', accent: 'blue', icon: 'briefcase', title: '企业AI方案', descShort: '中小企AI本地部署、RAG知识库及商业应用。', desc: '为香港中小企业提供AI算力本地部署、RAG知识库建立及企业内部多元化AI应用方案。配合政府「数码转型支援先导计划」3亿港元扶持政策，助力企业智能化升级。', page: 'solutions', anchor: 's3-enterprise' },
-        { num: '03', accent: 'gold', icon: 'flask', title: '技术研发与专利', descShort: '累计申请12项AI核心技术专利。', desc: '持续投入AI核心技术研发，累计申请12项专利，构建坚实的技术壁垒与持续创新能力。', page: 'patents', anchor: '' },
+        { num: '01', accent: 'green', icon: 'cap', title: '学界AI方案', descShort: '为香港中小学及大专院校而设。', points: ['AI算力本地部署', 'RAG知识库建立', 'AI辅助教学及行政自动化'], fact: '优质教育基金 20亿港元机遇', desc: '为香港中小学及大专院校提供AI算力本地部署、RAG知识库建立、AI辅助教学及行政自动化处理方案。紧握优质教育基金20亿港元校本AI教育项目的市场机遇。', page: 'solutions', anchor: 's2-education' },
+        { num: '02', accent: 'blue', icon: 'briefcase', title: '企业AI方案', descShort: '为香港中小企业而设。', points: ['AI算力本地部署', 'RAG知识库建立', '企业内部多元化AI应用'], fact: '数码转型支援先导计划 3亿港元', desc: '为香港中小企业提供AI算力本地部署、RAG知识库建立及企业内部多元化AI应用方案。配合政府「数码转型支援先导计划」3亿港元扶持政策，助力企业智能化升级。', page: 'solutions', anchor: 's3-enterprise' },
+        { num: '03', accent: 'gold', icon: 'flask', title: '技术研发与专利', descShort: '持续投入AI核心技术研发。', points: ['AI核心技术自主研发', '与香港理工大学联合研发', '技术壁垒与持续创新'], fact: '累计申请 12项专利', desc: '持续投入AI核心技术研发，累计申请12项专利，构建坚实的技术壁垒与持续创新能力。', page: 'patents', anchor: '' },
       ],
     },
     en: {
       overline: 'Three Business Pillars', heading: 'Education · Enterprise · R&D', lead: 'Proprietary technology serving Hong Kong\'s two core markets.',
       items: [
-        { num: '01', accent: 'green', icon: 'cap', title: 'Education AI Solutions', descShort: 'On-premise AI, RAG and teaching tools for schools.', desc: 'AI on-premise deployment, RAG knowledge base construction, AI-assisted teaching, and administrative automation for Hong Kong schools and tertiary institutions. Capturing the HK$2 billion Quality Education Fund opportunity for school-based AI education projects.', page: 'solutions', anchor: 's2-education' },
-        { num: '02', accent: 'blue', icon: 'briefcase', title: 'SME AI Solutions', descShort: 'On-premise AI, RAG and business apps for SMEs.', desc: 'AI on-premise deployment, RAG knowledge base construction, and diversified internal AI application solutions for Hong Kong SMEs. Aligned with the government\'s "Digital Transformation Support Pilot Programme" with HK$300 million in funding.', page: 'solutions', anchor: 's3-enterprise' },
-        { num: '03', accent: 'gold', icon: 'flask', title: 'Technology R&D & Patents', descShort: '12 patents filed in core AI technology.', desc: 'Continuous investment in AI core technology R&D, with 12 patents filed cumulatively, building a solid technology moat and sustained innovation capacity.', page: 'patents', anchor: '' },
+        { num: '01', accent: 'green', icon: 'cap', title: 'Education AI Solutions', descShort: 'For Hong Kong schools and tertiary institutions.', points: ['On-premise AI deployment', 'RAG knowledge bases', 'AI-assisted teaching & admin automation'], fact: 'HK$2B Quality Education Fund opportunity', desc: 'AI on-premise deployment, RAG knowledge base construction, AI-assisted teaching, and administrative automation for Hong Kong schools and tertiary institutions. Capturing the HK$2 billion Quality Education Fund opportunity for school-based AI education projects.', page: 'solutions', anchor: 's2-education' },
+        { num: '02', accent: 'blue', icon: 'briefcase', title: 'SME AI Solutions', descShort: 'For Hong Kong SMEs.', points: ['On-premise AI deployment', 'RAG knowledge bases', 'Internal AI applications'], fact: 'HK$300M Digital Transformation Support Pilot Programme', desc: 'AI on-premise deployment, RAG knowledge base construction, and diversified internal AI application solutions for Hong Kong SMEs. Aligned with the government\'s "Digital Transformation Support Pilot Programme" with HK$300 million in funding.', page: 'solutions', anchor: 's3-enterprise' },
+        { num: '03', accent: 'gold', icon: 'flask', title: 'Technology R&D & Patents', descShort: 'Continuous investment in core AI technology.', points: ['Proprietary core AI R&D', 'Joint R&D with PolyU', 'A technology moat built to last'], fact: '12 patents filed', desc: 'Continuous investment in AI core technology R&D, with 12 patents filed cumulatively, building a solid technology moat and sustained innovation capacity.', page: 'patents', anchor: '' },
       ],
     },
   },

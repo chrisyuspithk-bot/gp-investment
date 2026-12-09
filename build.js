@@ -391,7 +391,11 @@ function renderHome(locale) {
             <div class="pillar-icon">${icon(it.icon)}</div>
             <h3>${it.title}</h3>
             <p class="only-wide">${it.desc}</p>
-            <p class="only-phone">${it.descShort}</p>
+            <div class="only-phone pillar-brief">
+              <p>${it.descShort}</p>
+              <ul class="pillar-points">${it.points.map((x) => `<li>${icon('check')}${x}</li>`).join('')}</ul>
+              <p class="pillar-fact">${icon('trend')}<span>${it.fact}</span></p>
+            </div>
             <a class="text-link" href="${relFor(locale, 'home', urlFor(locale, it.page))}${it.anchor ? '#' + it.anchor : ''}">${u.learnMore} ${icon('arrow', 'icon-arrow')}</a>
           </article>`).join('');
   const partners = pt.items.map((x) => `
@@ -406,6 +410,7 @@ function renderHome(locale) {
           <h1 data-reveal>${h.h1[0]}<br><span class="hero-grad">${h.h1Short ? `<span class="only-wide">${h.h1[1]}</span><span class="only-phone">${h.h1Short}</span>` : h.h1[1]}</span></h1>
           <p class="hero-sub only-wide" data-reveal>${h.sub}</p>
           <p class="hero-sub only-phone" data-reveal>${h.subShort}</p>
+          <ul class="hero-proof only-phone" data-reveal>${h.proof.map((x) => `<li>${icon('check')}<span>${x}</span></li>`).join('')}</ul>
           <div class="hero-ctas" data-reveal>
             <a class="btn btn-primary btn-lg" href="${relFor(locale, 'home', urlFor(locale, 'solutions'))}">${h.ctaPrimary} ${icon('arrow', 'icon-arrow')}</a>
             <a class="btn btn-secondary btn-lg" href="${relFor(locale, 'home', urlFor(locale, 'opportunities'))}">${h.ctaSecondary}</a>
