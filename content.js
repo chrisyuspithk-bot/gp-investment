@@ -155,7 +155,7 @@ const home = {
       sub: 'GP Investment Group Limited 專注於AI技術研發與企業數碼化解決方案。聚焦 <strong>香港學界與中小企業</strong> 兩大核心市場，提供AI算力本地部署、RAG知識庫建立及AI教學/行政/商業應用方案。以 <strong>12項核心技術專利</strong> 為壁壘，助力香港AI普及浪潮。',
       overlineShort: '香港AI研發',
       subShort: '為香港學界與中小企業提供AI算力本地部署、RAG知識庫及AI應用方案。',
-      proof: ['12項核心技術專利', '與香港理工大學聯合研發', '對接優質教育基金20億港元'],
+      proof: [{ v: '12項', l: '核心技術專利' }, { v: '理大', l: '聯合研發' }, { v: '20億', l: '優質教育基金' }],
       ctaPrimary: '探索AI方案', ctaSecondary: '市場機遇',
     },
     'zh-Hans': {
@@ -164,7 +164,7 @@ const home = {
       sub: 'GP Investment Group Limited 专注于AI技术研发与企业数字化解决方案。聚焦 <strong>香港学界与中小企业</strong> 两大核心市场，提供AI算力本地部署、RAG知识库建立及AI教学/行政/商业应用方案。以 <strong>12项核心技术专利</strong> 为壁垒，助力香港AI普及浪潮。',
       overlineShort: '香港AI研发',
       subShort: '为香港学界与中小企业提供AI算力本地部署、RAG知识库及AI应用方案。',
-      proof: ['12项核心技术专利', '与香港理工大学联合研发', '对接优质教育基金20亿港元'],
+      proof: [{ v: '12项', l: '核心技术专利' }, { v: '理大', l: '联合研发' }, { v: '20亿', l: '优质教育基金' }],
       ctaPrimary: '探索AI方案', ctaSecondary: '市场机遇',
     },
     en: {
@@ -173,7 +173,7 @@ const home = {
       sub: 'GP Investment Group Limited specializes in AI technology R&D and enterprise digital solutions. Focusing on Hong Kong\'s <strong>education and SME</strong> sectors, we provide AI on-premise deployment, RAG knowledge base construction, and AI-powered teaching/administrative/business application solutions. With <strong>12 core technology patents</strong> as our moat, we empower Hong Kong\'s AI adoption wave.',
       overlineShort: 'Hong Kong AI R&D',
       subShort: 'On-premise AI, RAG knowledge bases and AI apps for Hong Kong schools and SMEs.',
-      proof: ['12 core technology patents', 'Joint R&D with PolyU', 'Aligned with the HK$2B Quality Education Fund'],
+      proof: [{ v: '12', l: 'Core patents' }, { v: 'PolyU', l: 'Joint R&D' }, { v: 'HK$2B', l: 'QEF market' }],
       h1Short: 'for Education & SMEs',
       ctaPrimary: 'Explore AI Solutions', ctaSecondary: 'Market Opportunities',
     },

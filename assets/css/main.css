@@ -964,9 +964,14 @@ html[lang="en"] .legal-toc-title { text-transform: uppercase; letter-spacing: 0.
   /* fewer words on phones */
   #s3-pillars .lead { display: none; }
   .hero-home .hero-sub { margin-bottom: 18px; }
-  .hero-proof { display: grid !important; gap: 8px; margin: 0 0 28px; padding: 14px 16px; border: 1px solid var(--line); border-left: 3px solid var(--violet); background: rgba(255, 255, 255, 0.75); }
-  .hero-proof li { display: flex; align-items: flex-start; gap: 10px; font-size: 0.9375rem; font-weight: 500; color: var(--text); line-height: 1.4; }
-  .hero-proof .icon { width: 18px; height: 18px; flex-shrink: 0; margin-top: 1px; color: var(--mint-t); }
+  /* hero proof: three stat tiles, like a token's key figures */
+  .hero-stats { display: grid !important; grid-template-columns: repeat(3, 1fr); margin: 0 0 24px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.8); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: var(--shadow-card); position: relative; }
+  .hero-stats::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--grad); }
+  .hero-stats li { display: flex; flex-direction: column; gap: 4px; padding: 14px 10px 12px; text-align: center; min-width: 0; }
+  .hero-stats li + li { border-left: 1px solid var(--line); }
+  .hs-v { font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; line-height: 1.1; background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent; white-space: nowrap; }
+  .hs-l { font-family: var(--font-mono); font-size: 0.66rem; color: var(--muted); line-height: 1.3; }
+  html[lang="en"] .hs-l { text-transform: uppercase; letter-spacing: 0.06em; }
   .pillar-brief { display: flex !important; flex-direction: column; gap: 12px; }
   .pillar-brief > p { color: var(--text-2); margin: 0; font-size: 0.9375rem; }
   .pillar-points { display: grid; gap: 8px; }
@@ -977,21 +982,23 @@ html[lang="en"] .legal-toc-title { text-transform: uppercase; letter-spacing: 0.
   .accent-green { --accent-ink: var(--mint-t); }
   .accent-blue { --accent-ink: var(--violet-t); }
   .accent-gold { --accent-ink: var(--amber-t); }
-  .hero-chip-row { display: none; }
+  .hero-chip-row, .hero-card { display: none; } /* the stat tiles already say this */
 
   /* hero: tighter copy, full-width square CTAs, compact token visual */
   .hero-home { padding-bottom: 40px; }
   .hero-home .hero-frame { gap: 8px; }
   .hero-pill { font-size: 0.6875rem; padding: 6px 12px 6px 10px; margin-bottom: 22px; line-height: 1.5; }
   html[lang="en"] .hero-pill { letter-spacing: 0.06em; }
-  .hero-home h1 { font-size: clamp(2.15rem, 10vw, 2.6rem); line-height: 1.08; margin-bottom: 18px; }
+  .hero-home h1 { font-size: clamp(1.75rem, 8.4vw, 2.2rem); line-height: 1.12; letter-spacing: -0.02em; margin-bottom: 14px; }
   :lang(zh-Hant) .hero-home h1, :lang(zh-Hans) .hero-home h1 { font-size: clamp(1.6rem, 7vw, 2.1rem); line-height: 1.25; }
   .hero-sub { font-size: 1rem; line-height: 1.65; margin-bottom: 28px; }
   .hero-ctas { display: grid; grid-template-columns: 1fr; gap: 10px; }
   .hero-ctas .btn { width: 100%; justify-content: center; }
+  .hero-ctas .btn-secondary { min-height: 40px; border-color: transparent; background: transparent; box-shadow: none; color: var(--violet-t); font-size: 0.9rem; }
+  .hero-ctas .btn-secondary::after { content: "→"; margin-left: 6px; }
 
   .hero-visual { display: block; min-height: 0; margin-top: 12px; }
-  .token-stage { max-width: 300px; }
+  .token-stage { max-width: 250px; }
   .hero-chip-row { top: 2%; }
   .hero-chip { font-size: 0.66rem; padding: 4px 9px; }
   .hero-card { min-width: 0; padding: 10px 14px; border-radius: var(--radius-sm, 10px); }
