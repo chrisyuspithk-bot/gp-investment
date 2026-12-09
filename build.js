@@ -250,7 +250,10 @@ ${links}
     </div>
   </header>
   <div class="mobile-menu" id="mobile-menu" hidden>
-    <p class="m-label num" aria-hidden="true">// ${u.menu}</p>
+    <div class="m-top">
+      <p class="m-label num" aria-hidden="true">// ${u.menu}</p>
+      ${langSwitcher(locale, page, 'sw-mobile')}
+    </div>
     <nav aria-label="${u.navAria}">
       <ul class="m-list">
 ${mLinks}
@@ -259,8 +262,6 @@ ${mLinks}
     <div class="mobile-menu-foot">
       <a class="btn btn-primary btn-lg" href="${relFor(locale, page, urlFor(locale, 'solutions'))}">${u.cta} ${icon('arrow', 'icon-arrow')}</a>
       <div class="m-meta">
-        <div class="m-lang"><span class="m-meta-label">${icon('globe')}${u.langLabel}</span>
-        ${langSwitcher(locale, page, 'sw-mobile')}</div>
         <a class="m-contact num" href="mailto:${ct.email}">${icon('mail')}${ct.email}</a>
         <a class="m-contact num" href="tel:${ct.telHref}">${icon('phone')}${ct.tel}</a>
       </div>

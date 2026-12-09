@@ -287,7 +287,8 @@ body.menu-open .burger span:nth-child(3) { top: 20.5px; transform: rotate(-45deg
 }
 body.menu-open .mobile-menu { opacity: 1; visibility: visible; transform: none; }
 body.menu-open .site-header { background: #fff; border-bottom-color: var(--line); }
-.m-label { font-size: 0.72rem; color: var(--muted); letter-spacing: 0.14em; text-transform: uppercase; margin: 0 0 8px; }
+.m-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.m-label { font-size: 0.72rem; color: var(--muted); letter-spacing: 0.14em; text-transform: uppercase; margin: 0; }
 .m-list li {
   border-bottom: 1px solid var(--line);
   opacity: 0; transform: translateX(24px);
@@ -312,9 +313,7 @@ body.menu-open .m-list li { opacity: 1; transform: none; }
 .mobile-menu-foot { margin-top: auto; padding-top: 32px; display: flex; flex-direction: column; gap: 24px; }
 .mobile-menu-foot .btn { width: 100%; }
 .m-meta { display: grid; gap: 12px; padding-top: 20px; border-top: 1px solid var(--line); }
-.m-lang { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.m-meta-label { display: inline-flex; align-items: center; gap: 8px; font-size: 0.8125rem; font-weight: 600; color: var(--muted); }
-.m-meta-label .icon, .m-contact .icon { width: 16px; height: 16px; }
+.m-contact .icon { width: 16px; height: 16px; }
 .m-contact { display: inline-flex; align-items: center; gap: 10px; font-size: 0.85rem; color: var(--text-2); }
 .m-contact .icon { color: var(--violet-t); }
 
