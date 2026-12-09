@@ -602,7 +602,6 @@ function renderPatents(locale) {
   const rows = ov.rows.map((r) => `
               <tr>
                 <th scope="row">${r.area}</th>
-                <td>—</td>
                 <td><span class="chip chip-gold">${r.status}</span></td>
               </tr>`).join('');
   const moatCards = moat.items.map((m) => `
@@ -638,7 +637,7 @@ ${sectionHead(ov)}
           <table class="data-table patent-table">
             <caption class="visually-hidden">${ov.caption}</caption>
             <thead>
-              <tr><th scope="col">${ov.cols[0]}</th><th scope="col">${ov.cols[1]}</th><th scope="col">${ov.cols[2]}</th></tr>
+              <tr><th scope="col">${ov.cols[0]}</th><th scope="col">${ov.cols[1]}</th></tr>
             </thead>
             <tbody>
 ${rows}

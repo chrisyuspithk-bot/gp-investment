@@ -1165,7 +1165,6 @@ html[lang="en"] .legal-toc-title { text-transform: uppercase; letter-spacing: 0.
   .patent-table tbody tr::before { content: none; }
   .patent-table tbody th { padding: 0; font-size: 0.9375rem; line-height: 1.4; }
   .patent-table td { width: auto; padding: 0; }
-  .patent-table td:nth-of-type(1) { display: none; }
 
   /* contact */
   .contact-list { gap: 0; border: 1px solid var(--line); background: #fff; box-shadow: var(--shadow-card); }

@@ -610,8 +610,8 @@ const patents = {
     'zh-Hant': {
       overline: '01 · 專利概覽', heading: '專利概覽',
       intro: 'GP Investment Group Limited 持續投入AI技術研發，已累計申請 <strong>12項核心技術專利</strong>，其中 <strong>2項已獲正式授權</strong>。',
-      caption: 'GP Investment 專利領域、數量與狀態概覽',
-      cols: ['專利領域', '數量', '狀態'],
+      caption: 'GP Investment 專利領域與狀態概覽',
+      cols: ['專利領域', '狀態'],
       rows: [
         { area: 'AI算力本地部署與優化', status: '申請中/已授權' },
         { area: 'RAG知識庫系統架構', status: '申請中/已授權' },
@@ -622,8 +622,8 @@ const patents = {
     'zh-Hans': {
       overline: '01 · 专利概览', heading: '专利概览',
       intro: 'GP Investment Group Limited 持续投入AI技术研发，已累计申请 <strong>12项核心技术专利</strong>，其中 <strong>2项已获正式授权</strong>。',
-      caption: 'GP Investment 专利领域、数量与状态概览',
-      cols: ['专利领域', '数量', '状态'],
+      caption: 'GP Investment 专利领域与状态概览',
+      cols: ['专利领域', '状态'],
       rows: [
         { area: 'AI算力本地部署与优化', status: '申请中/已授权' },
         { area: 'RAG知识库系统架构', status: '申请中/已授权' },
@@ -634,8 +634,8 @@ const patents = {
     en: {
       overline: '01 · Patent Overview', heading: 'Patent Overview',
       intro: 'GP Investment Group Limited continuously invests in AI technology R&D, with a cumulative total of <strong>12 core technology patents</strong> filed, of which <strong>2 have been officially granted</strong>.',
-      caption: 'Overview of GP Investment patent areas, counts and status',
-      cols: ['Patent Area', 'Count', 'Status'],
+      caption: 'Overview of GP Investment patent areas and status',
+      cols: ['Patent Area', 'Status'],
       rows: [
         { area: 'AI On-Premise Deployment & Optimization', status: 'Filed/Granted' },
         { area: 'RAG Knowledge Base System Architecture', status: 'Filed/Granted' },
