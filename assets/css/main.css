@@ -734,6 +734,54 @@ html[lang="en"] .data-table thead th { text-transform: uppercase; letter-spacing
 .roadmap-item p { margin: 0; font-weight: 500; color: var(--text); }
 .roadmap-num { font-size: 0.9rem; font-weight: 600; color: var(--amber-t); flex-shrink: 0; padding: 7px 9px; background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(180, 83, 9, 0.28); }
 
+/* patents page: figures, patents → products, client value */
+.pat-stats { margin-top: 28px; }
+.pat-stat .metric-num { margin-bottom: 6px; }
+.pat-stat .metric-label { margin: 0; }
+.applied-grid { display: grid; gap: 18px; grid-template-columns: 1fr; }
+.applied-card { display: flex; flex-direction: column; position: relative; overflow: hidden; }
+.applied-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--grad-amber); }
+.applied-top { display: flex; justify-content: space-between; align-items: flex-start; }
+.applied-num { font-size: 0.75rem; font-weight: 600; color: var(--amber-t); padding: 5px 8px; border: 1px solid rgba(180, 83, 9, 0.28); background: rgba(245, 158, 11, 0.08); }
+.applied-card > p:not(.applied-label) { margin: 0 0 18px; }
+.applied-label { margin: auto 0 10px !important; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; color: var(--muted) !important; text-transform: uppercase; letter-spacing: 0.1em; }
+.applied-uses { display: grid; gap: 8px; }
+.applied-uses a {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  padding: 10px 12px; border: 1px solid var(--line); background: var(--bg-1);
+  font-size: 0.875rem; font-weight: 600; color: var(--text);
+  transition: border-color 200ms var(--ease-out), color 200ms var(--ease-out), background 200ms var(--ease-out);
+}
+.applied-uses a:hover { text-decoration: none; border-color: rgba(124, 58, 237, 0.35); color: var(--violet-t); background: #fff; }
+.applied-uses .icon { width: 16px; height: 16px; flex-shrink: 0; color: var(--violet-t); }
+.value-grid { display: grid; gap: 0; grid-template-columns: 1fr; border: 1px solid var(--line); background: #fff; box-shadow: var(--shadow-card); position: relative; }
+.value-grid::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--grad); }
+.value-item { display: flex; gap: 16px; align-items: flex-start; padding: 24px; }
+.value-item + .value-item { border-top: 1px solid var(--line); }
+.value-item .sol-icon { margin: 0; flex-shrink: 0; }
+.value-item h3 { font-size: 1.0625rem; margin: 2px 0 6px; }
+.value-item p { margin: 0; color: var(--muted); font-size: 0.9375rem; }
+@media (min-width: 768px) {
+  .applied-grid { grid-template-columns: repeat(2, 1fr); }
+  .value-grid { grid-template-columns: repeat(2, 1fr); }
+  .value-item + .value-item { border-top: 0; }
+  .value-item:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .value-item:nth-child(even) { border-left: 1px solid var(--line); }
+}
+@media (min-width: 1024px) {
+  .value-grid { grid-template-columns: repeat(4, 1fr); }
+  .value-item { flex-direction: column; }
+  .value-item:nth-child(n+3) { border-top: 0; }
+  .value-item + .value-item { border-left: 1px solid var(--line); }
+}
+@media (max-width: 767px) {
+  .applied-card { padding: 22px 20px; }
+  .value-item { padding: 18px 16px; gap: 14px; }
+  .value-item .sol-icon { width: 40px; height: 40px; }
+  .pat-stat { padding: 18px 16px; }
+  .pat-stat .metric-num { font-size: 1.9rem; }
+}
+
 /* ---------- 11. Opportunities page ---------- */
 .intro-block { max-width: 780px; }
 .opp-grid { display: grid; gap: 40px; grid-template-columns: 1fr; }

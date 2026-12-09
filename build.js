@@ -599,6 +599,34 @@ function renderPatents(locale) {
   const ov = d.overview[locale];
   const moat = d.moat[locale];
   const com = d.commitment[locale];
+  const st = d.stats[locale];
+  const ap = d.applied[locale];
+  const val = d.value[locale];
+  const ms = d.milestones[locale];
+  const solUrl = relFor(locale, 'patents', urlFor(locale, 'solutions'));
+  const statTiles = st.map((x) => `
+          <div class="metric pat-stat" data-reveal>
+            <p class="metric-num num">${x.n}</p>
+            <p class="metric-label">${x.l}</p>
+          </div>`).join('');
+  const appliedCards = ap.items.map((x, i) => `
+          <article class="sol-card applied-card" data-reveal>
+            <div class="applied-top"><div class="sol-icon accent-bg-gold">${icon(x.icon)}</div><span class="applied-num num">P-${String(i + 1).padStart(2, '0')}</span></div>
+            <h3>${x.area}</h3>
+            <p>${x.desc}</p>
+            <p class="applied-label">${ap.appliedLabel}</p>
+            <ul class="applied-uses">${x.uses.map((u) => `<li><a href="${solUrl}#${u.a}">${u.t} ${icon('arrow', 'icon-arrow')}</a></li>`).join('')}</ul>
+          </article>`).join('');
+  const valueItems = val.items.map((x) => `
+          <article class="value-item" data-reveal>
+            <div class="sol-icon accent-bg-blue">${icon(x.icon)}</div>
+            <div><h3>${x.title}</h3><p>${x.desc}</p></div>
+          </article>`).join('');
+  const msItems = ms.items.map((t) => `
+          <li class="timeline-item" data-reveal>
+            <span class="timeline-year num">${t.year}</span>
+            <p class="timeline-text">${t.text}</p>
+          </li>`).join('');
   const rows = ov.rows.map((r) => `
               <tr>
                 <th scope="row">${r.area}</th>
@@ -644,10 +672,28 @@ ${rows}
             </tbody>
           </table>
         </div>
-
+        <div class="metrics-grid pat-stats">
+${statTiles}
+        </div>
       </div>
     </section>
-    <section class="section section-tint" id="s3-moat">
+    <section class="section section-tint" id="s3-applied">
+      <div class="container">
+${sectionHead(ap)}
+        <div class="applied-grid">
+${appliedCards}
+        </div>
+      </div>
+    </section>
+    <section class="section" id="s4-value">
+      <div class="container">
+${sectionHead(val)}
+        <div class="value-grid">
+${valueItems}
+        </div>
+      </div>
+    </section>
+    <section class="section section-tint" id="s5-moat">
       <div class="container">
 ${sectionHead(moat)}
         <div class="moat-grid">
@@ -655,7 +701,15 @@ ${moatCards}
         </div>
       </div>
     </section>
-    <section class="section" id="s4-commitment">
+    <section class="section" id="s6-milestones">
+      <div class="container">
+${sectionHead(ms)}
+        <ol class="timeline">
+${msItems}
+        </ol>
+      </div>
+    </section>
+    <section class="section section-tint" id="s7-commitment">
       <div class="container">
 ${sectionHead(com)}
         <p class="body-lg intro-para" data-reveal>${com.intro}</p>
@@ -663,7 +717,8 @@ ${sectionHead(com)}
 ${road}
         </div>
       </div>
-    </section>`;
+    </section>
+${ctaBand(locale, 'patents', d.cta[locale])}`;
   return pageShell(locale, 'patents', d.meta[locale], main);
 }
 

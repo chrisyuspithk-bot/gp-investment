@@ -644,9 +644,103 @@ const patents = {
       ],
     },
   },
+  stats: {
+    'zh-Hant': [{ n: '12', l: '已申請專利' }, { n: '2', l: '已獲正式授權' }, { n: '4', l: '專利領域' }, { n: '2023', l: '專利組合起步' }],
+    'zh-Hans': [{ n: '12', l: '已申请专利' }, { n: '2', l: '已获正式授权' }, { n: '4', l: '专利领域' }, { n: '2023', l: '专利组合起步' }],
+    en: [{ n: '12', l: 'Patents filed' }, { n: '2', l: 'Officially granted' }, { n: '4', l: 'Patent areas' }, { n: '2023', l: 'Portfolio started' }],
+  },
+  applied: {
+    'zh-Hant': {
+      overline: '02 · 專利應用', heading: '由專利到產品', lead: '每個專利領域都直接支撐我們為客戶提供的方案。', appliedLabel: '應用於',
+      items: [
+        { icon: 'server', area: 'AI算力本地部署與優化', desc: '在客戶自己的硬件上運行AI，無需依賴公有雲服務，滿足數據主權與私隱要求。', uses: [{ t: 'AI算力伺服器 · GP-COMPUTE', a: 's4-products' }, { t: '學界AI本地部署', a: 's2-education' }] },
+        { icon: 'database', area: 'RAG知識庫系統架構', desc: '把學校或企業自己的文件變成可檢索的知識庫，讓AI根據這些資料回答問題及生成內容。', uses: [{ t: 'RAG知識庫平台 · GP-RAG', a: 's4-products' }, { t: '企業RAG知識庫', a: 's3-enterprise' }] },
+        { icon: 'cap', area: 'AI教學輔助算法', desc: '支援AI備課、智能作業批改及學習數據分析，提升教學效率與質素。', uses: [{ t: 'AI輔助教學', a: 's2-education' }, { t: '行政自動化', a: 's2-education' }] },
+        { icon: 'workflow', area: '企業AI應用中間件', desc: '以標準化API接口與可視化配置工具，把AI能力快速接入現有業務流程。', uses: [{ t: 'AI應用中間件 · GP-MW', a: 's4-products' }, { t: '企業內部AI應用', a: 's3-enterprise' }] },
+      ],
+    },
+    'zh-Hans': {
+      overline: '02 · 专利应用', heading: '由专利到产品', lead: '每个专利领域都直接支撑我们为客户提供的方案。', appliedLabel: '应用于',
+      items: [
+        { icon: 'server', area: 'AI算力本地部署与优化', desc: '在客户自己的硬件上运行AI，无需依赖公有云服务，满足数据主权与隐私要求。', uses: [{ t: 'AI算力服务器 · GP-COMPUTE', a: 's4-products' }, { t: '学界AI本地部署', a: 's2-education' }] },
+        { icon: 'database', area: 'RAG知识库系统架构', desc: '把学校或企业自己的文件变成可检索的知识库，让AI根据这些资料回答问题及生成内容。', uses: [{ t: 'RAG知识库平台 · GP-RAG', a: 's4-products' }, { t: '企业RAG知识库', a: 's3-enterprise' }] },
+        { icon: 'cap', area: 'AI教学辅助算法', desc: '支持AI备课、智能作业批改及学习数据分析，提升教学效率与质量。', uses: [{ t: 'AI辅助教学', a: 's2-education' }, { t: '行政自动化', a: 's2-education' }] },
+        { icon: 'workflow', area: '企业AI应用中间件', desc: '以标准化API接口与可视化配置工具，把AI能力快速接入现有业务流程。', uses: [{ t: 'AI应用中间件 · GP-MW', a: 's4-products' }, { t: '企业内部AI应用', a: 's3-enterprise' }] },
+      ],
+    },
+    en: {
+      overline: '02 · Patents in Action', heading: 'From Patents to Products', lead: 'Every patent area directly powers solutions we deliver to clients.', appliedLabel: 'Applied in',
+      items: [
+        { icon: 'server', area: 'AI On-Premise Deployment & Optimization', desc: 'Runs AI on the client\'s own hardware, without relying on public cloud services, to meet data sovereignty and privacy requirements.', uses: [{ t: 'AI Compute Server · GP-COMPUTE', a: 's4-products' }, { t: 'On-premise AI for schools', a: 's2-education' }] },
+        { icon: 'database', area: 'RAG Knowledge Base System Architecture', desc: 'Turns a school\'s or company\'s own documents into a searchable knowledge base that AI can answer questions and generate content from.', uses: [{ t: 'RAG Knowledge Base Platform · GP-RAG', a: 's4-products' }, { t: 'Enterprise knowledge bases', a: 's3-enterprise' }] },
+        { icon: 'cap', area: 'AI-Assisted Teaching Algorithms', desc: 'Powers AI lesson planning, smart assignment grading and learning analytics that raise teaching efficiency and quality.', uses: [{ t: 'AI-Assisted Teaching', a: 's2-education' }, { t: 'Administrative Automation', a: 's2-education' }] },
+        { icon: 'workflow', area: 'Enterprise AI Application Middleware', desc: 'Standardized API interfaces and visual configuration tools that plug AI capabilities into existing business processes.', uses: [{ t: 'AI Application Middleware · GP-MW', a: 's4-products' }, { t: 'Internal AI applications', a: 's3-enterprise' }] },
+      ],
+    },
+  },
+  value: {
+    'zh-Hant': {
+      overline: '03 · 客戶價值', heading: '專利為客戶帶來甚麼',
+      items: [
+        { icon: 'shield', title: '數據留在本地', desc: 'AI本地部署，敏感資料毋須上載公有雲，符合嚴格的數據私隱與安全要求。' },
+        { icon: 'target', title: '為香港而設', desc: '圍繞香港學校與中小企業的實際需要設計，而非套用通用方案。' },
+        { icon: 'workflow', title: '部署更快', desc: '即插即用的算力設備與標準化API，縮短導入與整合時間。' },
+        { icon: 'trend', title: '持續進化', desc: '研發團隊持續跟蹤前沿AI技術，令方案保持領先。' },
+      ],
+    },
+    'zh-Hans': {
+      overline: '03 · 客户价值', heading: '专利为客户带来什么',
+      items: [
+        { icon: 'shield', title: '数据留在本地', desc: 'AI本地部署，敏感资料无须上传公有云，符合严格的数据隐私与安全要求。' },
+        { icon: 'target', title: '为香港而设', desc: '围绕香港学校与中小企业的实际需要设计，而非套用通用方案。' },
+        { icon: 'workflow', title: '部署更快', desc: '即插即用的算力设备与标准化API，缩短导入与集成时间。' },
+        { icon: 'trend', title: '持续进化', desc: '研发团队持续跟踪前沿AI技术，令方案保持领先。' },
+      ],
+    },
+    en: {
+      overline: '03 · Client Value', heading: 'What Our Patents Mean for Clients',
+      items: [
+        { icon: 'shield', title: 'Data stays in-house', desc: 'On-premise AI keeps sensitive data off the public cloud, meeting strict privacy and security requirements.' },
+        { icon: 'target', title: 'Built for Hong Kong', desc: 'Designed around the real needs of Hong Kong schools and SMEs, not a generic one-size-fits-all product.' },
+        { icon: 'workflow', title: 'Faster to deploy', desc: 'Plug-and-play compute devices and standardized APIs shorten setup and integration.' },
+        { icon: 'trend', title: 'Keeps improving', desc: 'Our R&D team continuously tracks cutting-edge AI so the technology stays current.' },
+      ],
+    },
+  },
+  milestones: {
+    'zh-Hant': {
+      overline: '05 · 專利里程碑', heading: '專利里程碑',
+      items: [
+        { year: '2023', text: '首款AI原型系統完成開發；開始佈局專利組合' },
+        { year: '2024', text: '累計申請12項核心技術專利；與香港理工大學建立合作' },
+        { year: '至今', text: '2項專利已獲正式授權，研發持續推進' },
+      ],
+    },
+    'zh-Hans': {
+      overline: '05 · 专利里程碑', heading: '专利里程碑',
+      items: [
+        { year: '2023', text: '首款AI原型系统完成开发；开始布局专利组合' },
+        { year: '2024', text: '累计申请12项核心技术专利；与香港理工大学建立合作' },
+        { year: '至今', text: '2项专利已获正式授权，研发持续推进' },
+      ],
+    },
+    en: {
+      overline: '05 · Milestones', heading: 'Patent Milestones',
+      items: [
+        { year: '2023', text: 'First AI prototype system developed; patent portfolio initiated' },
+        { year: '2024', text: '12 core technology patents filed; partnership with PolyU established' },
+        { year: 'To date', text: '2 patents officially granted, with R&D ongoing' },
+      ],
+    },
+  },
+  cta: {
+    'zh-Hant': { heading: '想了解我們的專利技術如何應用於您的機構？', button: '聯絡我們' },
+    'zh-Hans': { heading: '想了解我们的专利技术如何应用于您的机构？', button: '联系我们' },
+    en: { heading: 'See how our patented technology can work for you', button: 'Contact Us' },
+  },
   moat: {
     'zh-Hant': {
-      overline: '02 · 技術壁壘', heading: '技術壁壘',
+      overline: '04 · 技術壁壘', heading: '技術壁壘',
       items: [
         { icon: 'shield', title: '自主研發 · 持續創新', desc: '堅持核心AI技術的自主研發，構建難以複製的技術護城河。研發團隊持續跟蹤前沿技術動態，確保產品競爭力。' },
         { icon: 'target', title: '場景化深耕', desc: '深度理解香港學界與中小企業的業務場景與痛點，提供精準對焦的AI解決方案。' },
@@ -654,7 +748,7 @@ const patents = {
       ],
     },
     'zh-Hans': {
-      overline: '02 · 技术壁垒', heading: '技术壁垒',
+      overline: '04 · 技术壁垒', heading: '技术壁垒',
       items: [
         { icon: 'shield', title: '自主研发 · 持续创新', desc: '坚持核心AI技术的自主研发，构建难以复制的技术护城河。研发团队持续跟踪前沿技术动态，确保产品竞争力。' },
         { icon: 'target', title: '场景化深耕', desc: '深度理解香港学界与中小企业的业务场景与痛点，提供精准对焦的AI解决方案。' },
@@ -662,7 +756,7 @@ const patents = {
       ],
     },
     en: {
-      overline: '02 · Technology Moat', heading: 'Technology Moat',
+      overline: '04 · Technology Moat', heading: 'Technology Moat',
       items: [
         { icon: 'shield', title: 'Proprietary R&D · Continuous Innovation', desc: 'Committed to independent R&D of core AI technologies, building an un-replicable technology moat. Our team continuously tracks cutting-edge trends to ensure product competitiveness.' },
         { icon: 'target', title: 'Scenario-Focused Deep Dive', desc: 'Deep understanding of the business scenarios and pain points of Hong Kong\'s education sector and SMEs, delivering precisely aligned AI solutions.' },
@@ -672,17 +766,17 @@ const patents = {
   },
   commitment: {
     'zh-Hant': {
-      overline: '03 · 研發投入承諾', heading: '研發投入承諾',
+      overline: '06 · 研發投入承諾', heading: '研發投入承諾',
       intro: 'GP Investment 將持續加大研發投入，重點佈局：',
       items: ['下一代輕量化AI算力部署方案', '多模態RAG知識庫系統', '個性化AI教學輔助引擎', '企業AI Agent自動化工作流平台'],
     },
     'zh-Hans': {
-      overline: '03 · 研发投入承诺', heading: '研发投入承诺',
+      overline: '06 · 研发投入承诺', heading: '研发投入承诺',
       intro: 'GP Investment 将持续加大研发投入，重点布局：',
       items: ['下一代轻量化AI算力部署方案', '多模态RAG知识库系统', '个性化AI教学辅助引擎', '企业AI Agent自动化工作流平台'],
     },
     en: {
-      overline: '03 · R&D Investment Commitment', heading: 'R&D Investment Commitment',
+      overline: '06 · R&D Investment Commitment', heading: 'R&D Investment Commitment',
       intro: 'GP Investment will continue to increase R&D investment, focusing on:',
       items: ['Next-generation lightweight AI compute deployment solutions', 'Multimodal RAG knowledge base systems', 'Personalized AI-assisted teaching engines', 'Enterprise AI Agent automated workflow platforms'],
     },
