@@ -118,7 +118,7 @@ h3 { font-size: clamp(1.2rem, 1.7vw, 1.4rem); line-height: 1.25; font-weight: 60
 .skip-link {
   position: fixed; top: -100px; left: 16px; z-index: 200;
   background: #7C3AED; color: #fff;
-  padding: 12px 20px; border-radius: 999px; font-weight: 600;
+  padding: 12px 20px; border-radius: 0; font-weight: 600;
   transition: top 240ms var(--ease-out);
 }
 .skip-link:focus { top: 12px; text-decoration: none; }
@@ -153,7 +153,7 @@ html[lang="en"] .overline { text-transform: uppercase; letter-spacing: 0.14em; }
   position: relative;
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   min-height: 48px; padding: 12px 24px;
-  border-radius: 999px; border: 1px solid transparent;
+  border-radius: 0; border: 1px solid transparent;
   font-weight: 600; font-size: 0.9375rem; line-height: 1.2;
   transition: transform 240ms var(--ease-out), box-shadow 240ms var(--ease-out), background 240ms var(--ease-out), border-color 240ms var(--ease-out), color 240ms var(--ease-out);
 }
@@ -216,12 +216,12 @@ html[lang="en"] .overline { text-transform: uppercase; letter-spacing: 0.14em; }
 .main-nav { margin-inline: auto; }
 .main-nav ul {
   display: flex; gap: 2px; padding: 4px;
-  border: 1px solid var(--line); border-radius: 999px;
+  border: 1px solid var(--line); border-radius: 0;
   background: rgba(255, 255, 255, 0.03);
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
 }
 .main-nav a {
-  display: block; padding: 8px 14px; border-radius: 999px;
+  display: block; padding: 8px 14px; border-radius: 0;
   color: var(--text-2); font-size: 0.875rem; font-weight: 500;
   white-space: nowrap;
   transition: background 240ms var(--ease-out), color 240ms var(--ease-out);
@@ -237,13 +237,13 @@ html[lang="en"] .overline { text-transform: uppercase; letter-spacing: 0.14em; }
 /* language switcher — segmented control */
 .seg-ctrl {
   display: inline-flex; align-items: center; height: 34px; padding: 3px;
-  border-radius: 999px; gap: 2px;
+  border-radius: 0; gap: 2px;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid var(--line);
 }
 .seg {
   display: inline-flex; align-items: center; justify-content: center;
-  min-width: 34px; height: 26px; padding-inline: 8px; border-radius: 999px;
+  min-width: 34px; height: 26px; padding-inline: 8px; border-radius: 0;
   font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; color: var(--muted);
   transition: background 240ms var(--ease-out), color 240ms var(--ease-out);
 }
@@ -253,7 +253,7 @@ html[lang="en"] .overline { text-transform: uppercase; letter-spacing: 0.14em; }
 .menu-toggle {
   display: none; width: 44px; height: 44px;
   border: 1px solid var(--line); background: rgba(255, 255, 255, 0.04); color: var(--hdr-text);
-  border-radius: 12px; padding: 9px;
+  border-radius: 0; padding: 9px;
 }
 .menu-toggle svg { width: 24px; height: 24px; }
 .menu-toggle-close { display: none; }
