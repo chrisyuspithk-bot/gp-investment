@@ -961,6 +961,10 @@ html[lang="en"] .legal-toc-title { text-transform: uppercase; letter-spacing: 0.
   .section { padding-block: 64px; }
   .only-wide { display: none !important; }
   .only-phone { display: revert !important; }
+  /* fewer words on phones */
+  .metric-sub, #s3-pillars .lead { display: none; }
+  .metric-label { margin-bottom: 0; }
+  .hero-chip-row { display: none; }
 
   /* hero: tighter copy, full-width square CTAs, compact token visual */
   .hero-home { padding-bottom: 40px; }

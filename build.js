@@ -390,7 +390,8 @@ function renderHome(locale) {
             <span class="pillar-num num" aria-hidden="true">${it.num}</span>
             <div class="pillar-icon">${icon(it.icon)}</div>
             <h3>${it.title}</h3>
-            <p>${it.desc}</p>
+            <p class="only-wide">${it.desc}</p>
+            <p class="only-phone">${it.descShort}</p>
             <a class="text-link" href="${relFor(locale, 'home', urlFor(locale, it.page))}${it.anchor ? '#' + it.anchor : ''}">${u.learnMore} ${icon('arrow', 'icon-arrow')}</a>
           </article>`).join('');
   const partners = pt.items.map((x) => `
@@ -402,7 +403,7 @@ function renderHome(locale) {
       <div class="hero-frame container">
         <div class="hero-inner">
           <p class="hero-pill" data-reveal><span class="pulse-dot" aria-hidden="true"></span><span class="only-wide">${h.overline}</span><span class="only-phone">${h.overlineShort}</span></p>
-          <h1 data-reveal>${h.h1[0]}<br><span class="hero-grad">${h.h1[1]}</span></h1>
+          <h1 data-reveal>${h.h1[0]}<br><span class="hero-grad">${h.h1Short ? `<span class="only-wide">${h.h1[1]}</span><span class="only-phone">${h.h1Short}</span>` : h.h1[1]}</span></h1>
           <p class="hero-sub only-wide" data-reveal>${h.sub}</p>
           <p class="hero-sub only-phone" data-reveal>${h.subShort}</p>
           <div class="hero-ctas" data-reveal>
