@@ -862,6 +862,60 @@ html[lang="en"] .footer-heading { text-transform: uppercase; letter-spacing: 0.1
 .nf-locale h2 { color: var(--text); font-size: 1.5rem; margin-bottom: 8px; }
 .nf-locale p { color: var(--text-2); margin-bottom: 20px; }
 
+/* ---------- 14b. Footer language picker ---------- */
+.footer-lang { display: flex; flex-direction: column; align-items: stretch; max-width: 260px; }
+.lang-picker { display: grid; border: 1px solid var(--line-2); background: #fff; }
+.lang-picker li + li { border-top: 1px solid var(--line); }
+.lang-opt {
+  position: relative; display: flex; align-items: center; gap: 12px;
+  min-height: 46px; padding: 10px 14px;
+  color: var(--text-2); font-size: 0.9375rem; font-weight: 500;
+  transition: background 200ms var(--ease-out), color 200ms var(--ease-out);
+}
+.lang-opt:hover { text-decoration: none; background: rgba(139, 92, 246, 0.06); color: var(--text); }
+.lang-code {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 30px; height: 24px;
+  font-size: 0.7rem; font-weight: 600; color: var(--muted); border: 1px solid var(--line-2);
+}
+.lang-name { flex: 1; }
+.lang-check { width: 18px; height: 18px; color: var(--violet-t); opacity: 0; }
+.lang-check svg { width: 18px; height: 18px; }
+.lang-opt.is-active { color: var(--text); font-weight: 600; background: linear-gradient(90deg, rgba(139, 92, 246, 0.1), rgba(34, 211, 238, 0.04)); }
+.lang-opt.is-active::before { content: ""; position: absolute; left: -1px; top: -1px; bottom: -1px; width: 3px; background: var(--grad); }
+.lang-opt.is-active .lang-code { background: var(--grad-btn); border-color: transparent; color: #fff; }
+.lang-opt.is-active .lang-check { opacity: 1; }
+
+/* ---------- 14c. Legal pages ---------- */
+.legal-wrap { padding-top: 56px; }
+.legal-grid { display: grid; gap: 40px; grid-template-columns: 1fr; align-items: start; }
+.legal-toc { border: 1px solid var(--line); background: var(--bg-1); padding: 22px 24px; }
+.legal-toc-title { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; color: var(--text); margin: 0 0 12px; }
+html[lang="en"] .legal-toc-title { text-transform: uppercase; letter-spacing: 0.14em; }
+.legal-toc ol { display: grid; gap: 2px; }
+.legal-toc a { display: flex; gap: 10px; padding: 6px 0; font-size: 0.875rem; color: var(--text-2); }
+.legal-toc a .num { font-size: 0.72rem; color: var(--muted); padding-top: 2px; }
+.legal-toc a:hover { text-decoration: none; color: var(--violet-t); }
+.legal-toc a:hover .num { color: var(--violet-t); }
+.legal-doc { max-width: 760px; }
+.legal-updated {
+  display: inline-block; margin: 0 0 32px; padding: 5px 12px; font-size: 0.75rem; color: var(--muted);
+  border: 1px solid var(--line-2); background: #fff;
+}
+.legal-sec { padding: 28px 0; border-top: 1px solid var(--line); scroll-margin-top: calc(var(--header-h) + 24px); }
+.legal-sec:first-of-type { border-top: 0; padding-top: 0; }
+.legal-sec h2 { display: flex; align-items: baseline; gap: 14px; font-size: clamp(1.3rem, 2vw, 1.6rem); margin-bottom: 14px; }
+.legal-num { font-size: 0.8rem; font-weight: 600; color: var(--violet-t); padding: 3px 8px; background: rgba(139, 92, 246, 0.08); border: 1px solid rgba(124, 58, 237, 0.22); flex-shrink: 0; }
+.legal-sec p { color: var(--text-2); margin-bottom: 14px; }
+.legal-sec p:last-child { margin-bottom: 0; }
+.legal-list { display: grid; gap: 8px; margin: 0 0 14px; }
+.legal-list:last-child { margin-bottom: 0; }
+.legal-list li { position: relative; padding-left: 22px; color: var(--text-2); }
+.legal-list li::before { content: ""; position: absolute; left: 4px; top: 0.7em; width: 7px; height: 7px; background: var(--grad); transform: rotate(45deg); }
+@media (min-width: 1024px) {
+  .legal-grid { grid-template-columns: 260px 1fr; gap: 64px; }
+  .legal-toc { position: sticky; top: calc(var(--header-h) + 24px); }
+}
+
 /* ---------- 15. Motion (reveal on scroll) ---------- */
 [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity 520ms var(--ease-out), transform 520ms var(--ease-out); }
 [data-reveal].is-visible { opacity: 1; transform: none; }

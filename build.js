@@ -1,7 +1,7 @@
 /**
  * GP Investment Group Limited — zero-dependency static site generator.
  * Usage: node build.js
- * Output: 18 pages (6 pages x 3 locales) + 404.html + sitemap.xml + robots.txt at repo root,
+ * Output: 24 pages (6 main + 2 legal pages x 3 locales) + 404.html + sitemap.xml + robots.txt at repo root,
  *         plus redirect stubs at the legacy /en/… URLs (English is now the default at /).
  */
 'use strict';
@@ -158,7 +158,7 @@ function jsonLd(locale, page) {
       '@context': 'https://schema.org', '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: C.ui[locale].nav.home, item: C.BASE_URL + urlFor(locale, 'home') },
-        { '@type': 'ListItem', position: 2, name: C.ui[locale].nav[page], item: C.BASE_URL + urlFor(locale, page) },
+        { '@type': 'ListItem', position: 2, name: C.ui[locale].nav[page] || C.ui[locale][page], item: C.BASE_URL + urlFor(locale, page) },
       ],
     });
   }
@@ -217,6 +217,17 @@ function langSwitcher(locale, page, idPrefix) {
   return `    <div class="seg-ctrl" role="group" aria-label="${u.langSwitch}" id="${idPrefix}">
 ${segs}
     </div>`;
+}
+
+/* Footer language picker: one full-width row per language with its native name. */
+function footerLangPicker(locale, page) {
+  const rows = C.LOCALES.map((l) => {
+    const active = l.code === locale;
+    return `          <li><a class="lang-opt${active ? ' is-active' : ''}" href="${relFor(locale, page, urlFor(l.code, page))}" hreflang="${l.code}" lang="${l.code}"${active ? ' aria-current="true"' : ''} data-lang-switch="${l.code}"><span class="lang-code num">${l.short}</span><span class="lang-name">${l.label}</span><span class="lang-check" aria-hidden="true">${ICONS.check}</span></a></li>`;
+  }).join('\n');
+  return `          <ul class="lang-picker" aria-labelledby="fl-label">
+${rows}
+          </ul>`;
 }
 
 function header(locale, page) {
@@ -279,8 +290,8 @@ function footer(locale, page) {
         <div class="footer-logo">${logoSvg('lg-f')}<span class="logo-word"><span class="logo-name">GP INVESTMENT</span><span class="logo-sub">GROUP LIMITED</span></span></div>
         <p class="footer-tagline">${u.footerTagline}</p>
         <div class="footer-lang">
-          <span class="footer-lang-label">${icon('globe')}${u.langLabel}</span>
-          ${langSwitcher(locale, page, 'sw-footer')}
+          <span class="footer-lang-label" id="fl-label">${icon('globe')}${u.langLabel}</span>
+${footerLangPicker(locale, page)}
         </div>
       </div>
       <nav class="footer-col" aria-label="${u.footerNav}">
@@ -301,10 +312,8 @@ ${navLinks}
       <div class="footer-col">
         <h2 class="footer-heading">${u.footerLegal}</h2>
         <ul>
-          <!-- TBD: 私隱政策 / 隐私政策 / Privacy Policy page -->
-          <li><a href="#">${u.privacy}</a></li>
-          <!-- TBD: 使用條款 / 使用条款 / Terms of Use page -->
-          <li><a href="#">${u.terms}</a></li>
+          <li><a href="${relFor(locale, page, urlFor(locale, 'privacy'))}"${page === 'privacy' ? ' aria-current="page"' : ''}>${u.privacy}</a></li>
+          <li><a href="${relFor(locale, page, urlFor(locale, 'terms'))}"${page === 'terms' ? ' aria-current="page"' : ''}>${u.terms}</a></li>
         </ul>
       </div>
     </div>
@@ -828,6 +837,39 @@ ${options}
   return pageShell(locale, 'contact', d.meta[locale], main);
 }
 
+function renderLegal(key) {
+  return (locale) => {
+    const d = C[key];
+    const u = C.ui[locale];
+    const secs = d.sections[locale];
+    const block = (b) => Array.isArray(b)
+      ? `              <ul class="legal-list">${b.map((li) => `<li>${li}</li>`).join('')}</ul>`
+      : `              <p>${b}</p>`;
+    const toc = secs.map((x, i) => `            <li><a href="#sec-${i + 1}"><span class="num">${String(i + 1).padStart(2, '0')}</span>${x.h}</a></li>`).join('\n');
+    const body = secs.map((x, i) => `            <section class="legal-sec" id="sec-${i + 1}">
+              <h2><span class="legal-num num">${String(i + 1).padStart(2, '0')}</span>${x.h}</h2>
+${x.body.map(block).join('\n')}
+            </section>`).join('\n');
+    /* TBD: draft legal wording — review with the company's legal adviser before launch */
+    const main = `${heroCompact(locale, { h1: d.hero[locale].h1, sub: d.hero[locale].sub }, key)}
+    <section class="section legal-wrap" id="s2-legal">
+      <div class="container legal-grid">
+        <aside class="legal-toc" aria-label="${u.toc}">
+          <p class="legal-toc-title">${u.toc}</p>
+          <ol>
+${toc}
+          </ol>
+        </aside>
+        <article class="legal-doc">
+          <p class="legal-updated num">${C.LEGAL_UPDATED[locale]}</p>
+${body}
+        </article>
+      </div>
+    </section>`;
+    return pageShell(locale, key, d.meta[locale], main);
+  };
+}
+
 function render404() {
   const blocks = LOCALES.map((l) => {
     const u = C.ui[l];
@@ -879,7 +921,7 @@ ${footer(DEFAULT_LOCALE, 'home')}
 function renderSitemap() {
   const today = new Date().toISOString().slice(0, 10);
   const urls = [];
-  for (const page of C.PAGES) {
+  for (const page of [...C.PAGES, ...C.LEGAL_PAGES]) {
     for (const l of LOCALES) {
       const alternates = LOCALES.map((a) => `      <xhtml:link rel="alternate" hreflang="${a}" href="${C.BASE_URL}${urlFor(a, page)}"/>`).join('\n');
       urls.push(`  <url>
@@ -907,10 +949,10 @@ Sitemap: ${C.BASE_URL}/sitemap.xml
 
 /* ---------------- build ---------------- */
 
-const RENDERERS = { home: renderHome, about: renderAbout, solutions: renderSolutions, patents: renderPatents, opportunities: renderOpportunities, contact: renderContact };
+const RENDERERS = { home: renderHome, about: renderAbout, solutions: renderSolutions, patents: renderPatents, opportunities: renderOpportunities, contact: renderContact, privacy: renderLegal('privacy'), terms: renderLegal('terms') };
 
 console.log('Building GP Investment site…');
-for (const page of C.PAGES) {
+for (const page of [...C.PAGES, ...C.LEGAL_PAGES]) {
   for (const locale of LOCALES) {
     write(outPath(locale, page), RENDERERS[page](locale));
   }

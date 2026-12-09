@@ -15,7 +15,9 @@ const LOCALES = [
 
 // Route slugs per page (locale prefix handled by build.js: en (default) at root, zh-hant/, zh-hans/)
 const PAGES = ['home', 'about', 'solutions', 'patents', 'opportunities', 'contact'];
-const SLUGS = { home: '', about: 'about/', solutions: 'solutions/', patents: 'patents/', opportunities: 'opportunities/', contact: 'contact/' };
+// Legal pages: linked from the footer only, not the main nav
+const LEGAL_PAGES = ['privacy', 'terms'];
+const SLUGS = { home: '', about: 'about/', solutions: 'solutions/', patents: 'patents/', opportunities: 'opportunities/', contact: 'contact/', privacy: 'privacy/', terms: 'terms/' };
 
 /* ------------------------------------------------------------------ */
 /* UI chrome (nav, buttons, forms, footer, aria, 404)                  */
@@ -24,7 +26,7 @@ const ui = {
   'zh-Hant': {
     skip: '跳至主要內容',
     menuOpen: '開啟選單', menuClose: '關閉選單', menu: '選單',
-    langSwitch: '切換語言', langLabel: '語言',
+    langSwitch: '切換語言', langLabel: '語言', toc: '本頁內容',
     navAria: '主導覽', breadcrumbAria: '麵包屑導覽',
     cta: '探索AI方案',
     nav: { home: '首頁', about: '關於我們', solutions: '產品與解決方案', patents: '專利與技術', opportunities: '市場機遇', contact: '聯絡我們' },
@@ -55,7 +57,7 @@ const ui = {
   'zh-Hans': {
     skip: '跳至主要内容',
     menuOpen: '打开菜单', menuClose: '关闭菜单', menu: '菜单',
-    langSwitch: '切换语言', langLabel: '语言',
+    langSwitch: '切换语言', langLabel: '语言', toc: '本页内容',
     navAria: '主导航', breadcrumbAria: '面包屑导航',
     cta: '探索AI方案',
     nav: { home: '首页', about: '关于我们', solutions: '产品与解决方案', patents: '专利与技术', opportunities: '市场机遇', contact: '联系我们' },
@@ -86,7 +88,7 @@ const ui = {
   en: {
     skip: 'Skip to main content',
     menuOpen: 'Open menu', menuClose: 'Close menu', menu: 'Menu',
-    langSwitch: 'Switch language', langLabel: 'Language',
+    langSwitch: 'Switch language', langLabel: 'Language', toc: 'On this page',
     navAria: 'Primary navigation', breadcrumbAria: 'Breadcrumb',
     cta: 'Explore AI Solutions',
     nav: { home: 'Home', about: 'About Us', solutions: 'Products & Solutions', patents: 'Patents & Technology', opportunities: 'Market Opportunities', contact: 'Contact Us' },
@@ -838,4 +840,115 @@ const contact = {
   section: { 'zh-Hant': '01 · 聯絡方式與業務諮詢', 'zh-Hans': '01 · 联系方式与业务咨询', en: '01 · Contact & Business Enquiry' },
 };
 
-module.exports = { BASE_URL, LOCALES, PAGES, SLUGS, ui, CONTACT, home, about, solutions, patents, opportunities, contact };
+
+/* ------------------------------------------------------------------ */
+/* Legal pages — Privacy Policy & Terms of Use                         */
+/* DRAFT wording: general template for a Hong Kong company website.  */
+/* TBD: have it reviewed by the company's legal adviser before launch. */
+/* Blocks: a string is a paragraph; an array is a bullet list.        */
+/* ------------------------------------------------------------------ */
+const LEGAL_UPDATED = { 'zh-Hant': '最後更新：2026年12月', 'zh-Hans': '最后更新：2026年12月', en: 'Last updated: December 2026' };
+
+const privacy = {
+  meta: {
+    'zh-Hant': { title: '私隱政策 | GP Investment Group Limited', description: 'GP Investment Group Limited 如何根據香港《個人資料（私隱）條例》收集、使用及保護您透過本網站提供的個人資料。' },
+    'zh-Hans': { title: '隐私政策 | GP Investment Group Limited', description: 'GP Investment Group Limited 如何根据香港《个人资料（私隐）条例》收集、使用及保护您通过本网站提供的个人资料。' },
+    en: { title: 'Privacy Policy | GP Investment Group Limited', description: 'How GP Investment Group Limited collects, uses and protects personal data provided through this website, in line with Hong Kong\'s Personal Data (Privacy) Ordinance.' },
+  },
+  hero: {
+    'zh-Hant': { h1: '私隱政策', sub: '我們重視您的私隱。本政策說明我們如何處理您透過本網站提供的個人資料。' },
+    'zh-Hans': { h1: '隐私政策', sub: '我们重视您的隐私。本政策说明我们如何处理您通过本网站提供的个人资料。' },
+    en: { h1: 'Privacy Policy', sub: 'We respect your privacy. This policy explains how we handle the personal data you provide through this website.' },
+  },
+  sections: {
+    en: [
+      { h: 'Introduction', body: ['GP Investment Group Limited ("GP Investment", "we", "us") is committed to protecting your personal data and handles it in accordance with the Personal Data (Privacy) Ordinance (Cap. 486) of Hong Kong. This policy applies to this website and to enquiries you send us through it.'] },
+      { h: 'Information we collect', body: ['When you submit our business enquiry form, we collect the information you choose to give us:', ['Name and email address (required)', 'Company and phone number (optional)', 'The product or service you are interested in, and your message'], 'Like most websites, the servers that host this site may record standard technical information such as your IP address, browser type and the pages you visit. This website remembers your language choice in your browser\'s local storage; that setting stays on your device and is not sent to us. We do not use advertising or tracking cookies.'] },
+      { h: 'How we use your information', body: [['To respond to your enquiry and communicate with you about it', 'To provide information about the products and services you asked about', 'To operate, maintain and improve this website', 'To comply with our legal and regulatory obligations'], 'We will not use your personal data for direct marketing without your consent.'] },
+      { h: 'Disclosure of information', body: ['We do not sell your personal data. We may share it only with:', ['Our staff and companies within our group, including our parent company OrchardTech Greenova Group, where needed to handle your enquiry', 'Service providers who support our business (for example, website hosting or email), who may only use it on our behalf', 'Law enforcement, regulators or other parties where required by law'] ] },
+      { h: 'Third-party services', body: ['This website uses third-party services to work properly: it is hosted on GitHub Pages and loads web fonts from Google Fonts, and the "View on Google Maps" link opens Google Maps. These providers may receive technical information such as your IP address under their own privacy policies.'] },
+      { h: 'Data retention and security', body: ['We keep personal data only for as long as necessary for the purposes described above, or as required by law, and then delete it. We take reasonable technical and organisational measures to protect your data against unauthorised access, loss or misuse. However, no transmission over the internet is completely secure.'] },
+      { h: 'Your rights', body: ['Under the Personal Data (Privacy) Ordinance, you have the right to request access to, and correction of, the personal data we hold about you. You may also withdraw any consent you have given for direct marketing at any time. To make a request, contact us using the details below. We may charge a reasonable fee for processing a data access request, as permitted by law.'] },
+      { h: 'Changes to this policy', body: ['We may update this policy from time to time. The latest version will always be posted on this page, with the date it was last updated.'] },
+      { h: 'Contact us', body: ['For any questions about this policy or your personal data, please contact:', ['Email: info@gpinvestment.com', 'Tel: (+852) 3628 3499', 'Address: Unit 1906-07, 19/F, Shui On Centre, 6-8 Harbour Road, Wan Chai, Hong Kong']] },
+    ],
+    'zh-Hant': [
+      { h: '引言', body: ['GP Investment Group Limited（「GP Investment」或「我們」）致力保護您的個人資料，並根據香港《個人資料（私隱）條例》（第486章）處理有關資料。本政策適用於本網站，以及您透過本網站向我們發出的查詢。'] },
+      { h: '我們收集的資料', body: ['當您提交業務諮詢表格時，我們會收集您選擇提供的資料：', ['姓名及電郵地址（必填）', '公司及電話號碼（選填）', '您感興趣的產品或服務，以及您的留言'], '與大部分網站一樣，託管本網站的伺服器或會記錄標準技術資料，例如您的IP地址、瀏覽器類型及瀏覽的頁面。本網站會在您瀏覽器的本機儲存空間記住您選擇的語言；該設定只保留在您的裝置上，不會傳送給我們。我們不使用廣告或追蹤 Cookie。'] },
+      { h: '我們如何使用您的資料', body: [['回應您的查詢並就此與您聯絡', '提供您所查詢的產品及服務資料', '營運、維護及改善本網站', '遵守我們的法律及監管責任'], '未經您同意，我們不會將您的個人資料用於直接促銷。'] },
+      { h: '資料披露', body: ['我們不會出售您的個人資料。我們只會在以下情況分享您的資料：', ['在處理您的查詢所需範圍內，與我們的員工及集團內公司（包括母公司 OrchardTech Greenova Group）分享', '與支援我們業務的服務供應商（例如網站託管或電郵服務）分享，他們只可代表我們使用有關資料', '在法律要求下，向執法機構、監管機構或其他人士披露'] ] },
+      { h: '第三方服務', body: ['本網站需使用第三方服務以正常運作：網站託管於 GitHub Pages，並從 Google Fonts 載入網頁字型；「在 Google 地圖查看」連結會開啟 Google 地圖。這些供應商可能根據其各自的私隱政策接收您的技術資料，例如IP地址。'] },
+      { h: '資料保留及保安', body: ['我們只會在達致上述目的所需的期間內，或在法律要求的期間內保留個人資料，其後會將其刪除。我們採取合理的技術及組織措施，保護您的資料免受未經授權的存取、遺失或濫用。然而，任何互聯網傳輸均無法保證完全安全。'] },
+      { h: '您的權利', body: ['根據《個人資料（私隱）條例》，您有權要求查閱及改正我們所持有關於您的個人資料。您亦可隨時撤回您就直接促銷所給予的同意。如需提出要求，請透過以下聯絡方式與我們聯絡。在法律許可的情況下，我們可就處理查閱資料要求收取合理費用。'] },
+      { h: '政策修訂', body: ['我們可能不時更新本政策。最新版本將一直刊登於本頁，並註明最後更新日期。'] },
+      { h: '聯絡我們', body: ['如對本政策或您的個人資料有任何疑問，請聯絡：', ['電郵：info@gpinvestment.com', '電話：(+852) 3628 3499', '地址：香港灣仔港灣道6-8號瑞安中心19樓1906-07室']] },
+    ],
+    'zh-Hans': [
+      { h: '引言', body: ['GP Investment Group Limited（“GP Investment”或“我们”）致力保护您的个人资料，并根据香港《个人资料（私隐）条例》（第486章）处理有关资料。本政策适用于本网站，以及您通过本网站向我们发出的查询。'] },
+      { h: '我们收集的资料', body: ['当您提交业务咨询表格时，我们会收集您选择提供的资料：', ['姓名及电邮地址（必填）', '公司及电话号码（选填）', '您感兴趣的产品或服务，以及您的留言'], '与大部分网站一样，托管本网站的服务器或会记录标准技术资料，例如您的IP地址、浏览器类型及浏览的页面。本网站会在您浏览器的本地存储中记住您选择的语言；该设置只保留在您的设备上，不会发送给我们。我们不使用广告或追踪 Cookie。'] },
+      { h: '我们如何使用您的资料', body: [['回应您的查询并就此与您联系', '提供您所查询的产品及服务资料', '运营、维护及改善本网站', '遵守我们的法律及监管责任'], '未经您同意，我们不会将您的个人资料用于直接促销。'] },
+      { h: '资料披露', body: ['我们不会出售您的个人资料。我们只会在以下情况分享您的资料：', ['在处理您的查询所需范围内，与我们的员工及集团内公司（包括母公司 OrchardTech Greenova Group）分享', '与支持我们业务的服务供应商（例如网站托管或电邮服务）分享，他们只可代表我们使用有关资料', '在法律要求下，向执法机构、监管机构或其他人士披露'] ] },
+      { h: '第三方服务', body: ['本网站需使用第三方服务以正常运作：网站托管于 GitHub Pages，并从 Google Fonts 加载网页字体；“在 Google 地图查看”链接会打开 Google 地图。这些供应商可能根据其各自的隐私政策接收您的技术资料，例如IP地址。'] },
+      { h: '资料保留及安全', body: ['我们只会在达致上述目的所需的期间内，或在法律要求的期间内保留个人资料，其后会将其删除。我们采取合理的技术及组织措施，保护您的资料免受未经授权的访问、遗失或滥用。然而，任何互联网传输均无法保证完全安全。'] },
+      { h: '您的权利', body: ['根据《个人资料（私隐）条例》，您有权要求查阅及更正我们所持有关于您的个人资料。您亦可随时撤回您就直接促销所给予的同意。如需提出要求，请通过以下联系方式与我们联系。在法律许可的情况下，我们可就处理查阅资料要求收取合理费用。'] },
+      { h: '政策修订', body: ['我们可能不时更新本政策。最新版本将一直刊登于本页，并注明最后更新日期。'] },
+      { h: '联系我们', body: ['如对本政策或您的个人资料有任何疑问，请联系：', ['电邮：info@gpinvestment.com', '电话：(+852) 3628 3499', '地址：香港湾仔港湾道6-8号瑞安中心19楼1906-07室']] },
+    ],
+  },
+};
+
+const terms = {
+  meta: {
+    'zh-Hant': { title: '使用條款 | GP Investment Group Limited', description: '使用 GP Investment Group Limited 網站的條款及細則。' },
+    'zh-Hans': { title: '使用条款 | GP Investment Group Limited', description: '使用 GP Investment Group Limited 网站的条款及细则。' },
+    en: { title: 'Terms of Use | GP Investment Group Limited', description: 'The terms and conditions for using the GP Investment Group Limited website.' },
+  },
+  hero: {
+    'zh-Hant': { h1: '使用條款', sub: '使用本網站前，請細閱以下條款。' },
+    'zh-Hans': { h1: '使用条款', sub: '使用本网站前，请细阅以下条款。' },
+    en: { h1: 'Terms of Use', sub: 'Please read these terms carefully before using this website.' },
+  },
+  sections: {
+    en: [
+      { h: 'Acceptance of terms', body: ['This website is operated by GP Investment Group Limited ("GP Investment", "we", "us"). By accessing or using it, you agree to these Terms of Use. If you do not agree, please do not use this website.'] },
+      { h: 'Information only', body: ['The content of this website is provided for general information about GP Investment and our products and services. It does not constitute an offer, a contract, or professional, financial or investment advice, and nothing on this website is an offer or solicitation to buy or sell any securities or financial products.'] },
+      { h: 'Accuracy of information', body: ['We aim to keep the information on this website accurate and up to date, but we make no warranty that it is complete or current. Figures and descriptions of government funding schemes and market data are based on publicly available information for reference only and may change; please verify them with the relevant official sources.'] },
+      { h: 'Intellectual property', body: ['All content on this website, including text, graphics, logos and the design of the site, is owned by or licensed to GP Investment and protected by intellectual property laws. You may view and print pages for your personal, non-commercial use. Any other copying, reproduction or use requires our prior written permission.'] },
+      { h: 'Acceptable use', body: ['You agree not to:', ['Use this website for any unlawful purpose', 'Attempt to gain unauthorised access to, interfere with or disrupt this website or the systems that host it', 'Introduce viruses or other harmful code', 'Submit false information or impersonate any person through our enquiry form'] ] },
+      { h: 'Enquiries and services', body: ['Submitting an enquiry through this website does not create any contract or obligation. Any products or services we provide are subject to a separate written agreement between you and GP Investment.'] },
+      { h: 'Third-party links', body: ['This website may contain links to third-party websites, such as Google Maps. These are provided for convenience only; we do not control and are not responsible for their content or practices.'] },
+      { h: 'Disclaimer and limitation of liability', body: ['This website is provided on an "as is" and "as available" basis. To the fullest extent permitted by law, GP Investment excludes all warranties and will not be liable for any loss or damage arising from your use of, or inability to use, this website or any information on it.'] },
+      { h: 'Changes to these terms', body: ['We may revise these terms at any time by updating this page. Your continued use of the website after any change means you accept the revised terms.'] },
+      { h: 'Governing law', body: ['These terms are governed by the laws of the Hong Kong Special Administrative Region. Any dispute arising from them is subject to the non-exclusive jurisdiction of the courts of Hong Kong.'] },
+      { h: 'Contact us', body: ['For questions about these terms, please contact info@gpinvestment.com or call (+852) 3628 3499.'] },
+    ],
+    'zh-Hant': [
+      { h: '接受條款', body: ['本網站由 GP Investment Group Limited（「GP Investment」或「我們」）營運。當您瀏覽或使用本網站，即表示您同意本使用條款。如您不同意，請勿使用本網站。'] },
+      { h: '僅供參考', body: ['本網站內容僅用作提供有關 GP Investment 及我們產品與服務的一般資料，並不構成要約、合約，或專業、財務或投資建議；本網站任何內容亦不構成買賣任何證券或金融產品的要約或招攬。'] },
+      { h: '資料準確性', body: ['我們致力確保本網站資料準確及最新，但不保證其完整或適時。有關政府資助計劃的數字及描述以及市場數據，均根據公開資料提供，僅供參考，並可能有所變更；請向相關官方來源核實。'] },
+      { h: '知識產權', body: ['本網站所有內容，包括文字、圖像、標誌及網站設計，均由 GP Investment 擁有或獲授權使用，並受知識產權法律保護。您可為個人及非商業用途瀏覽及列印網頁。任何其他複製、轉載或使用，均須事先獲得我們的書面許可。'] },
+      { h: '合理使用', body: ['您同意不會：', ['將本網站用於任何非法用途', '試圖未經授權存取、干擾或破壞本網站或其託管系統', '散播病毒或其他有害程式碼', '透過我們的查詢表格提交虛假資料或冒充任何人士'] ] },
+      { h: '查詢及服務', body: ['透過本網站提交查詢並不構成任何合約或責任。我們提供的任何產品或服務，均須受您與 GP Investment 另行訂立的書面協議所規限。'] },
+      { h: '第三方連結', body: ['本網站可能載有第三方網站（例如 Google 地圖）的連結，僅為方便您而提供；我們無法控制亦不會對其內容或做法負責。'] },
+      { h: '免責聲明及責任限制', body: ['本網站按「現狀」及「現有」基礎提供。在法律許可的最大範圍內，GP Investment 不作任何保證，亦不會就您使用或無法使用本網站或其任何資料而引致的任何損失或損害承擔責任。'] },
+      { h: '條款修訂', body: ['我們可隨時更新本頁以修訂本條款。如您在條款修訂後繼續使用本網站，即表示您接受經修訂的條款。'] },
+      { h: '管轄法律', body: ['本條款受香港特別行政區法律管轄。因本條款引起的任何爭議，均受香港法院的非專屬司法管轄權管轄。'] },
+      { h: '聯絡我們', body: ['如對本條款有任何疑問，請電郵至 info@gpinvestment.com 或致電 (+852) 3628 3499。'] },
+    ],
+    'zh-Hans': [
+      { h: '接受条款', body: ['本网站由 GP Investment Group Limited（“GP Investment”或“我们”）运营。当您浏览或使用本网站，即表示您同意本使用条款。如您不同意，请勿使用本网站。'] },
+      { h: '仅供参考', body: ['本网站内容仅用作提供有关 GP Investment 及我们产品与服务的一般资料，并不构成要约、合约，或专业、财务或投资建议；本网站任何内容亦不构成买卖任何证券或金融产品的要约或招揽。'] },
+      { h: '资料准确性', body: ['我们致力确保本网站资料准确及最新，但不保证其完整或适时。有关政府资助计划的数字及描述以及市场数据，均根据公开资料提供，仅供参考，并可能有所变更；请向相关官方来源核实。'] },
+      { h: '知识产权', body: ['本网站所有内容，包括文字、图像、标志及网站设计，均由 GP Investment 拥有或获授权使用，并受知识产权法律保护。您可为个人及非商业用途浏览及打印网页。任何其他复制、转载或使用，均须事先获得我们的书面许可。'] },
+      { h: '合理使用', body: ['您同意不会：', ['将本网站用于任何非法用途', '试图未经授权访问、干扰或破坏本网站或其托管系统', '散播病毒或其他有害代码', '通过我们的查询表格提交虚假资料或冒充任何人士'] ] },
+      { h: '查询及服务', body: ['通过本网站提交查询并不构成任何合约或责任。我们提供的任何产品或服务，均须受您与 GP Investment 另行订立的书面协议所规限。'] },
+      { h: '第三方链接', body: ['本网站可能载有第三方网站（例如 Google 地图）的链接，仅为方便您而提供；我们无法控制亦不会对其内容或做法负责。'] },
+      { h: '免责声明及责任限制', body: ['本网站按“现状”及“现有”基础提供。在法律许可的最大范围内，GP Investment 不作任何保证，亦不会就您使用或无法使用本网站或其任何资料而引致的任何损失或损害承担责任。'] },
+      { h: '条款修订', body: ['我们可随时更新本页以修订本条款。如您在条款修订后继续使用本网站，即表示您接受经修订的条款。'] },
+      { h: '管辖法律', body: ['本条款受香港特别行政区法律管辖。因本条款引起的任何争议，均受香港法院的非专属司法管辖权管辖。'] },
+      { h: '联系我们', body: ['如对本条款有任何疑问，请电邮至 info@gpinvestment.com 或致电 (+852) 3628 3499。'] },
+    ],
+  },
+};
+
+module.exports = { BASE_URL, LOCALES, PAGES, LEGAL_PAGES, SLUGS, ui, CONTACT, home, about, solutions, patents, opportunities, contact, privacy, terms, LEGAL_UPDATED };

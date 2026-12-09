@@ -80,7 +80,7 @@ python3 scripts/make-images.py   # writes assets/img/og-*.png, favicon-32x32.png
 - Patent counts per area → dashed `待補充 · TBD` pills in the patents table
 - Specific patent names/numbers
 - Additional partner logos → dashed "預留位置" tile on Home
-- Privacy Policy / Terms of Use pages → footer links stubbed to `#`
+- Privacy Policy (`/privacy/`) and Terms of Use (`/terms/`) exist in all 3 languages, but their wording is a **general draft** written for a Hong Kong company website (PDPO Cap. 486). Have it reviewed by the company's legal adviser before relying on it. The copy lives in `content.js` (`privacy`, `terms`, `LEGAL_UPDATED`).
 - Production domain (`https://www.gpinvestment.com` used for canonical/OG/sitemap — confirm before launch)
 - Contact form endpoint (see above)
 - Official programme names/figures (QEF 「『智』啟學教」, DTS HK$300M, 全民AI HK$50M) — verify against official sources before launch
@@ -88,8 +88,8 @@ python3 scripts/make-images.py   # writes assets/img/og-*.png, favicon-32x32.png
 ## QA checklist
 
 **i18n**
-- [x] 6 pages × 3 locales render with complete, per-locale content (no English fallback gaps)
-- [x] Language switcher on every page (header + footer + mobile menu), keeps the same page, persists selection via `localStorage`, root redirects to stored locale
+- [x] 6 pages + 2 legal pages × 3 locales render with complete, per-locale content (no English fallback gaps)
+- [x] Language switcher on every page (header + mobile menu, plus a full-name EN / 繁體中文 / 简体中文 picker in the footer), keeps the same page, persists selection via `localStorage`, root redirects to stored locale
 - [x] Correct `<html lang>` (`zh-Hant` / `zh-Hans` / `en`), per-locale title/description/OG, `hreflang` ×3 + `x-default` on every page
 - [x] CJK rules: Noto Sans TC/SC per locale, no letter-spacing/uppercase on Chinese, CJK line-heights ≥1.7 body / ≥1.25 display
 
@@ -116,7 +116,7 @@ python3 scripts/make-images.py   # writes assets/img/og-*.png, favicon-32x32.png
 - [x] `prefers-reduced-motion: reduce` disables all animation (token, rings, ticker — the ticker becomes a static wrapped list); form errors linked with `aria-describedby`, `aria-invalid`, focus moves to first invalid field, success uses `role="status"`
 
 **SEO**
-- [x] `sitemap.xml` — all 18 URLs with `xhtml:link` hreflang alternates + `lastmod`
+- [x] `sitemap.xml` — all 24 URLs with `xhtml:link` hreflang alternates + `lastmod`
 - [x] `robots.txt` allows all + references sitemap
 - [x] JSON-LD on every page: `Organization` (address, contactPoint, parentOrganization) + `WebSite` on home + `BreadcrumbList` on inner pages
 - [x] Per-locale 1200×630 OG images, Twitter `summary_large_image`, canonical per locale, favicon SVG/PNG + apple-touch-icon
