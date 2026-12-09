@@ -19,7 +19,9 @@ python3 -m http.server 8000    # or: npm run serve
 
 Deploy by serving the repo root with any static host (GitHub Pages, Cloudflare Pages, nginx, …).
 
-**GitHub Pages:** the site is live at <https://chrisyuspithk-bot.github.io/gp-investment/> (source: `main` branch, root). All in-document links are deliberately **relative**, so the same build works from the Pages sub-path and from a custom domain root — when a custom domain (e.g. `www.gpinvestment.com`) is attached later, no rebuild is needed. Canonical/OG/sitemap metadata always points at the production domain (`https://www.gpinvestment.com`) as required for SEO.
+**GitHub Pages:** the site is live at <https://chrisyuspithk-bot.github.io/gp-investment/> (source: `main` branch, root). All in-document links are deliberately **relative**, so the same build works from the Pages sub-path and from a custom domain root — the custom domain needs no rebuild. Canonical/OG/sitemap metadata always points at the production domain (`https://gpgroup.io`, set as `BASE_URL` in `content.js`) as required for SEO.
+
+**Custom domain (`gpgroup.io`, DNS on Cloudflare):** the site is published by the GitHub Actions workflow, so the domain is set in **Settings → Pages → Custom domain** (a `CNAME` file is not used). Cloudflare DNS: `A @ → 185.199.108.153 / 109.153 / 110.153 / 111.153`, `AAAA @ → 2606:50c0:8000::153 / 8001::153 / 8002::153 / 8003::153`, and `CNAME www → chrisyuspithk-bot.github.io`, all **DNS only** (grey cloud) until GitHub has issued the HTTPS certificate.
 
 ## Repository layout
 
@@ -81,7 +83,6 @@ python3 scripts/make-images.py   # writes assets/img/og-*.png, favicon-32x32.png
 - Specific patent names/numbers
 - Additional partner logos → dashed "預留位置" tile on Home
 - Privacy Policy (`/privacy/`) and Terms of Use (`/terms/`) exist in all 3 languages, but their wording is a **general draft** written for a Hong Kong company website (PDPO Cap. 486). Have it reviewed by the company's legal adviser before relying on it. The copy lives in `content.js` (`privacy`, `terms`, `LEGAL_UPDATED`).
-- Production domain (`https://www.gpinvestment.com` used for canonical/OG/sitemap — confirm before launch)
 - Contact form endpoint (see above)
 - Official programme names/figures (QEF 「『智』啟學教」, DTS HK$300M, 全民AI HK$50M) — verify against official sources before launch
 

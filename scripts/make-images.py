@@ -150,7 +150,7 @@ def make_og(locale, cjk_font, tagline, locale_label, patent_label, filename):
     # bottom hairline + domain
     d.line([(72, 578), (1128, 578)], fill=(11, 11, 26, 30), width=1)
     f_dom = load('JetBrainsMono', 18, 'Medium')
-    d.text((72, 592), 'gpinvestment.com', font=f_dom, fill=MUTED)
+    d.text((72, 592), 'gpgroup.io', font=f_dom, fill=MUTED)
 
     img.convert('RGB').save(os.path.join(OUT, filename), 'PNG', optimize=True)
     print('wrote', filename)

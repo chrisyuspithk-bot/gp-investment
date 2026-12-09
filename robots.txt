@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.gpinvestment.com/sitemap.xml
+Sitemap: https://gpgroup.io/sitemap.xml
