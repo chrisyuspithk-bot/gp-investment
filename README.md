@@ -4,7 +4,7 @@ Production-ready, static-first, fully trilingual (English · 繁體中文 · 简
 
 Plain HTML/CSS/JS. No runtime server, no framework, no build dependencies.
 
-**Visual language:** Web3 / crypto style. Near-black canvas, violet → blue → cyan neon gradients, glass cards with glowing borders, an animated hexagon token in the hero, a scrolling ticker of headline figures, and mono numerals. Fonts are Space Grotesk, Inter and JetBrains Mono, plus Noto Sans TC/SC for Chinese. All tokens live on `:root` in `assets/css/main.css`.
+**Visual language:** light Web3 / crypto style. White canvas, violet → blue → cyan gradient accents, soft aurora glows, hairline white cards, square buttons and controls, a numbered nav with a glowing active bar, a full-screen numbered mobile menu, an animated hexagon token in the hero, a scrolling ticker of headline figures, and mono numerals. Fonts are Space Grotesk, Inter and JetBrains Mono, plus Noto Sans TC/SC for Chinese. All tokens live on `:root` in `assets/css/main.css`.
 
 ## Quick start
 
@@ -99,9 +99,9 @@ python3 scripts/make-images.py   # writes assets/img/og-*.png, favicon-32x32.png
 - [x] Contact form select contains exactly the 7 options from `06-contact.md`, per locale
 
 **Design**
-- [x] Crypto palette (supersedes the original `2-design-system.md` colours): canvas `#05060B`, violet `#8B5CF6`, blue `#3B82F6`, cyan `#22D3EE`, mint `#34F5A4` (education accent / ▲ ticks), amber `#FBBF24` (patents), muted text `#8A90AD`
+- [x] Light crypto palette (supersedes the original `2-design-system.md` colours): white canvas / `#F7F7FB` tint, headings `#0B0B1A`, body `#3D4259`, muted `#5B6078`; accents violet `#8B5CF6`, blue `#3B82F6`, cyan `#22D3EE` with text-safe variants `#6D28D9` / `#2563EB` / `#0E7490`, emerald `#047857` (education), amber `#B45309` (patents)
 - [x] Space Grotesk display, Inter body, JetBrains Mono numerals (`tabular-nums`), Noto Sans TC/SC for CJK
-- [x] Signature sections: sticky glass header with pill nav, aurora + perspective-grid hero with animated hexagon token and orbit rings, scrolling figures ticker, 4-stat metrics band with count-up, numbered 01/02/03 pillar cards, partner strip with TBD tile, timeline, bento solution grids, patent table, market data cards, CTA bands, dark 4-column footer with neon hairline
+- [x] Signature sections: sticky frosted-white header with numbered nav (gradient underline on the active page), animated hamburger → full-screen numbered mobile menu, aurora + perspective-grid hero with animated hexagon token and orbit rings, scrolling figures ticker, 4-stat metrics band with count-up, numbered 01/02/03 pillar cards, partner strip with TBD tile, timeline, bento solution grids, patent table, market data cards, CTA bands, light 4-column footer with gradient hairline
 - [x] Motion: fade-up reveals via IntersectionObserver (staggered, once), 240–480 ms `cubic-bezier(0.22,1,0.36,1)`, count-up 800 ms
 
 **Responsive** (verified via headless Chromium screenshots)
@@ -111,8 +111,8 @@ python3 scripts/make-images.py   # writes assets/img/og-*.png, favicon-32x32.png
 
 **Accessibility (WCAG 2.1 AA)**
 - [x] Skip-to-content link; `header/nav/main/footer` landmarks; one `h1` per page
-- [x] Visible cyan focus rings; `aria-current="page"` on active nav; `aria-label`s on icon-only controls; tables have `<caption>`
-- [x] Contrast on `#05060B`: body text 10.4:1, muted 6.4:1, cyan links 11.2:1; white on button gradient ≥5.2:1 (`--grad-btn`); touch targets ≥44px
+- [x] Visible violet focus rings; `aria-current="page"` on active nav; `aria-label`s on icon-only controls; tables have `<caption>`
+- [x] Contrast on white: headings 17.9:1, body 9.9:1, muted 6.2:1, accent text ≥5:1; white on button gradient ≥5.2:1 (`--grad-btn`); touch targets ≥44px
 - [x] `prefers-reduced-motion: reduce` disables all animation (token, rings, ticker — the ticker becomes a static wrapped list); form errors linked with `aria-describedby`, `aria-invalid`, focus moves to first invalid field, success uses `role="status"`
 
 **SEO**

@@ -31,6 +31,8 @@
     document.documentElement.style.overflow = open ? 'hidden' : '';
   }
   if (toggle && menu) {
+    /* keep the menu in the DOM; CSS hides it until opened so the open transition always runs */
+    menu.hidden = false;
     /* stash localized aria-labels provided at build time */
     toggle.dataset.labelOpen = toggle.getAttribute('aria-label');
     toggle.dataset.labelClose = toggle.getAttribute('data-label-close') || toggle.getAttribute('aria-label');

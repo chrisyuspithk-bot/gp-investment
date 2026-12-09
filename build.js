@@ -195,7 +195,7 @@ ${others.map((o) => `  <meta property="og:locale:alternate" content="${o}">`).jo
   <meta name="twitter:title" content="${esc(meta.title)}">
   <meta name="twitter:description" content="${esc(meta.description)}">
   <meta name="twitter:image" content="${ogImage}">
-  <meta name="theme-color" content="#05060B">
+  <meta name="theme-color" content="#FFFFFF">
   <link rel="icon" href="${assetFor(locale, page, 'assets/img/favicon.svg')}" type="image/svg+xml">
   <link rel="icon" href="${assetFor(locale, page, 'assets/img/favicon-32x32.png')}" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="${assetFor(locale, page, 'assets/img/apple-touch-icon.png')}">
@@ -221,13 +221,15 @@ ${segs}
 
 function header(locale, page) {
   const u = C.ui[locale];
-  const links = C.PAGES.map((p) => {
+  const ct = C.CONTACT;
+  const idx = (i) => String(i + 1).padStart(2, '0');
+  const links = C.PAGES.map((p, i) => {
     const active = p === page;
-    return `        <li><a href="${relFor(locale, page, urlFor(locale, p))}"${active ? ' aria-current="page" class="is-active"' : ''}>${u.nav[p]}</a></li>`;
+    return `          <li><a href="${relFor(locale, page, urlFor(locale, p))}"${active ? ' aria-current="page" class="is-active"' : ''}><span class="nav-idx num" aria-hidden="true">${idx(i)}</span><span class="nav-txt">${u.nav[p]}</span></a></li>`;
   }).join('\n');
-  const mLinks = C.PAGES.map((p) => {
+  const mLinks = C.PAGES.map((p, i) => {
     const active = p === page;
-    return `        <li><a href="${relFor(locale, page, urlFor(locale, p))}"${active ? ' aria-current="page" class="is-active"' : ''}>${u.nav[p]}</a></li>`;
+    return `        <li style="--i:${i}"><a href="${relFor(locale, page, urlFor(locale, p))}"${active ? ' aria-current="page" class="is-active"' : ''}><span class="m-idx num" aria-hidden="true">${idx(i)}</span><span class="m-txt">${u.nav[p]}</span>${icon('arrow', 'm-arrow')}</a></li>`;
   }).join('\n');
   return `  <a class="skip-link" href="#main">${u.skip}</a>
   <header class="site-header" id="site-header">
@@ -240,23 +242,28 @@ ${links}
       </nav>
       <div class="header-actions">
         ${langSwitcher(locale, page, 'sw-header')}
-        <a class="btn btn-primary btn-sm header-cta" href="${relFor(locale, page, urlFor(locale, 'solutions'))}">${u.cta}</a>
+        <a class="btn btn-primary btn-sm header-cta" href="${relFor(locale, page, urlFor(locale, 'solutions'))}">${u.cta} ${icon('arrow', 'icon-arrow')}</a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="${u.menuOpen}" data-label-close="${u.menuClose}" data-menu-toggle>
-          <span class="menu-toggle-open">${ICONS.menu}</span>
-          <span class="menu-toggle-close">${ICONS.close}</span>
+          <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
         </button>
       </div>
     </div>
   </header>
   <div class="mobile-menu" id="mobile-menu" hidden>
+    <p class="m-label num" aria-hidden="true">// ${u.menu}</p>
     <nav aria-label="${u.navAria}">
-      <ul>
+      <ul class="m-list">
 ${mLinks}
       </ul>
     </nav>
     <div class="mobile-menu-foot">
-      ${langSwitcher(locale, page, 'sw-mobile')}
-      <a class="btn btn-primary" href="${relFor(locale, page, urlFor(locale, 'solutions'))}">${u.cta}</a>
+      <a class="btn btn-primary btn-lg" href="${relFor(locale, page, urlFor(locale, 'solutions'))}">${u.cta} ${icon('arrow', 'icon-arrow')}</a>
+      <div class="m-meta">
+        <div class="m-lang"><span class="m-meta-label">${icon('globe')}${u.langLabel}</span>
+        ${langSwitcher(locale, page, 'sw-mobile')}</div>
+        <a class="m-contact num" href="mailto:${ct.email}">${icon('mail')}${ct.email}</a>
+        <a class="m-contact num" href="tel:${ct.telHref}">${icon('phone')}${ct.tel}</a>
+      </div>
     </div>
   </div>`;
 }
@@ -834,9 +841,9 @@ function render404() {
      relative asset links can miss on deep paths. This minimal inline fallback
      keeps the message legible even when main.css fails to load. */
   const fallbackCss = `  <style>
-    body{margin:0;background:#05060B;color:#E7E9F3;font-family:Inter,'Noto Sans TC',system-ui,sans-serif}
+    body{margin:0;background:#fff;color:#3D4259;font-family:Inter,'Noto Sans TC',system-ui,sans-serif}
     .nf-hero{min-height:70vh;display:flex;align-items:center;text-align:center}
-    .nf-hero a{color:#7FB3FF}
+    .nf-hero a{color:#6D28D9}
     .nf-code{font-size:clamp(5rem,18vw,9rem);font-weight:800;color:#8B5CF6;margin:0}
     .nf-locale{margin:2rem auto;max-width:36rem}
   </style>
@@ -923,8 +930,8 @@ for (const page of C.PAGES) {
   <meta http-equiv="refresh" content="0; url=${rel}">
   <script>location.replace(${JSON.stringify(rel)} + location.hash);</script>
 </head>
-<body style="background:#05060B;color:#E7E9F3;font-family:Inter,system-ui,sans-serif">
-  <p><a href="${rel}" style="color:#22D3EE">Continue to GP Investment Group Limited →</a></p>
+<body style="background:#fff;color:#3D4259;font-family:Inter,system-ui,sans-serif">
+  <p><a href="${rel}" style="color:#6D28D9">Continue to GP Investment Group Limited →</a></p>
 </body>
 </html>
 `);

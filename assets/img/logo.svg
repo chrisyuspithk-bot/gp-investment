@@ -9,6 +9,6 @@
   <path d="M22 2.5 39 12.25v19.5L22 41.5 5 31.75v-19.5Z" fill="url(#g)"/>
   <path d="M22 6.8 35.3 14.4v15.2L22 37.2 8.7 29.6V14.4Z" fill="#05060B"/>
   <text x="22" y="27" text-anchor="middle" font-family="'Space Grotesk',Inter,sans-serif" font-size="13" font-weight="700" fill="#fff" letter-spacing="0.3">GP</text>
-  <text x="56" y="21" font-family="'Space Grotesk',Inter,sans-serif" font-size="15" font-weight="700" fill="#ECEEF8" letter-spacing="0.9">GP INVESTMENT</text>
-  <text x="56" y="36" font-family="'JetBrains Mono',monospace" font-size="8" font-weight="500" fill="#8A90AD" letter-spacing="3.4">GROUP LIMITED</text>
+  <text x="56" y="21" font-family="'Space Grotesk',Inter,sans-serif" font-size="15" font-weight="700" fill="#0B0B1A" letter-spacing="0.9">GP INVESTMENT</text>
+  <text x="56" y="36" font-family="'JetBrains Mono',monospace" font-size="8" font-weight="500" fill="#5B6078" letter-spacing="3.4">GROUP LIMITED</text>
 </svg>
