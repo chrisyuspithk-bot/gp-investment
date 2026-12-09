@@ -167,7 +167,7 @@ Roughly: 60% light neutrals · 25% ink navy · 10% primary blue · 5% accent (cy
 1. Hero (dark, compact).
 2. Two-column: left = contact card (address / tel / fax / email with icons + map placeholder), right = **enquiry form**:
    - Fields: 姓名 Name*, 公司 Company, 電郵 Email*, 電話 Phone, 感興趣的產品/服務 (select — exact options from `pages/06-contact.md`), 留言 Message*, submit button.
-   - Validation + success state; posts to `FORM_ENDPOINT` constant.
+   - Validation, then opens the visitor's email app (`mailto:` to `CONTACT.email`) with all fields filled in.
 
 ---
 

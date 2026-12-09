@@ -131,7 +131,7 @@ Items intentionally left open; the generator must render them as styled placehol
 | 私隱政策 / 使用條款 pages | TBD — links stubbed |
 | Production domain & HTTPS | TBD — confirm before launch |
 | Official programme names/figures (QEF「『智』啟學教」計劃, 數碼轉型支援先導計劃 HK$300M, 全民AI HK$50M, coverage counts) | Verify against official sources before launch |
-| Contact form endpoint | TBD — `FORM_ENDPOINT` constant |
+| Contact form delivery | `mailto:` to `CONTACT.email` (no server) |
 
 ---
 
