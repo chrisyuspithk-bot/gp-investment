@@ -19,9 +19,9 @@ python3 -m http.server 8000    # or: npm run serve
 
 Deploy by serving the repo root with any static host (GitHub Pages, Cloudflare Pages, nginx, …).
 
-**GitHub Pages:** the site is live at <https://chrisyuspithk-bot.github.io/gp-investment/> (source: `main` branch, root). All in-document links are deliberately **relative**, so the same build works from the Pages sub-path and from a custom domain root — the custom domain needs no rebuild. Canonical/OG/sitemap metadata always points at the production domain (`https://gpgroup.io`, set as `BASE_URL` in `content.js`) as required for SEO.
+**GitHub Pages:** the site is live at <https://chrisyuspithk-bot.github.io/gp-investment/> (source: `main` branch, root). All in-document links are deliberately **relative**, so the same build works from the Pages sub-path and from a custom domain root — the custom domain needs no rebuild. Canonical/OG/sitemap metadata always points at the production domain (`https://gpgroup.ai`, set as `BASE_URL` in `content.js`) as required for SEO.
 
-**Custom domain (`gpgroup.io`, DNS on Cloudflare):** the site is published by the GitHub Actions workflow, so the domain is set in **Settings → Pages → Custom domain** (a `CNAME` file is not used). Cloudflare DNS: `A @ → 185.199.108.153 / 109.153 / 110.153 / 111.153`, `AAAA @ → 2606:50c0:8000::153 / 8001::153 / 8002::153 / 8003::153`, and `CNAME www → chrisyuspithk-bot.github.io`, all **DNS only** (grey cloud) until GitHub has issued the HTTPS certificate.
+**Custom domain (`gpgroup.ai`, DNS on Cloudflare):** the site is published by the GitHub Actions workflow, so the domain is set in **Settings → Pages → Custom domain** (a `CNAME` file is not used). Cloudflare DNS: `A @ → 185.199.108.153 / 109.153 / 110.153 / 111.153`, `AAAA @ → 2606:50c0:8000::153 / 8001::153 / 8002::153 / 8003::153`, and `CNAME www → chrisyuspithk-bot.github.io`, all **DNS only** (grey cloud) until GitHub has issued the HTTPS certificate.
 
 ## Repository layout
 

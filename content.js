@@ -5,7 +5,7 @@
  */
 'use strict';
 
-const BASE_URL = 'https://gpgroup.io'; // production domain (GitHub Pages custom domain, DNS on Cloudflare)
+const BASE_URL = 'https://gpgroup.ai'; // production domain (GitHub Pages custom domain, DNS on Cloudflare)
 
 const LOCALES = [
   { code: 'en', label: 'English', short: 'EN', ogLocale: 'en_US', cjkFont: null },
