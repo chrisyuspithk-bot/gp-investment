@@ -635,7 +635,7 @@ function renderPatents(locale) {
 ${sectionHead(ov)}
         <p class="body-lg intro-para" data-reveal>${ov.intro}</p>
         <div class="table-wrap" data-reveal>
-          <table class="data-table">
+          <table class="data-table patent-table">
             <caption class="visually-hidden">${ov.caption}</caption>
             <thead>
               <tr><th scope="col">${ov.cols[0]}</th><th scope="col">${ov.cols[1]}</th><th scope="col">${ov.cols[2]}</th></tr>
@@ -685,9 +685,9 @@ function renderOpportunities(locale) {
   const sumRows = sum.rows.map((r) => `
               <tr>
                 <th scope="row">${r[0]}</th>
-                <td>${r[1]}</td>
-                <td class="num">${r[2]}</td>
-                <td>${r[3]}</td>
+                <td data-label="${sum.cols[1]}">${r[1]}</td>
+                <td class="num" data-label="${sum.cols[2]}">${r[2]}</td>
+                <td data-label="${sum.cols[3]}">${r[3]}</td>
               </tr>`).join('');
   const main = `${heroCompact(locale, d.hero[locale], 'opportunities')}
     <section class="section" id="s2-intro">

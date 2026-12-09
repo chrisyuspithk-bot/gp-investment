@@ -1076,6 +1076,116 @@ html[lang="en"] .legal-toc-title { text-transform: uppercase; letter-spacing: 0.
   .footer-tagline { margin-bottom: 0; }
 }
 
+/* ---------- 16c. Phone polish for inner pages (same language as the home hero) ---------- */
+@media (max-width: 767px) {
+  /* page header: centred, photo washed evenly (no hard edge), glow behind */
+  .hero-compact { padding-top: calc(var(--header-h) + 40px); padding-bottom: 48px; text-align: center; }
+  .hero-compact .hero-sub { margin-inline: auto; max-width: 36ch; font-size: 0.98rem; }
+  .hero-compact h1 { font-size: clamp(2rem, 9vw, 2.4rem); line-height: 1.1; }
+  .hero-crumb { margin-inline: auto; }
+  [data-page="about"] .hero { background-image: linear-gradient(180deg, rgba(255,255,255,0.8), rgba(255,255,255,0.88) 65%, #fff), url(../img/hero-about.jpg); }
+  [data-page="solutions"] .hero { background-image: linear-gradient(180deg, rgba(255,255,255,0.8), rgba(255,255,255,0.88) 65%, #fff), url(../img/hero-solutions.jpg); }
+  [data-page="patents"] .hero { background-image: linear-gradient(180deg, rgba(255,255,255,0.8), rgba(255,255,255,0.88) 65%, #fff), url(../img/hero-patents.jpg); }
+  [data-page="opportunities"] .hero { background-image: linear-gradient(180deg, rgba(255,255,255,0.8), rgba(255,255,255,0.88) 65%, #fff), url(../img/hero-opportunities.jpg); }
+  [data-page="contact"] .hero { background-image: linear-gradient(180deg, rgba(255,255,255,0.8), rgba(255,255,255,0.88) 65%, #fff), url(../img/hero-contact.jpg); }
+  .hero-compact::after {
+    background:
+      radial-gradient(260px 200px at 50% 30%, rgba(139, 92, 246, 0.2), transparent 70%),
+      radial-gradient(220px 180px at 90% 85%, rgba(34, 211, 238, 0.16), transparent 70%);
+  }
+  .hero-patents { gap: 24px; justify-items: center; }
+  .patent-hero-figure { align-items: center; text-align: center; padding: 22px 36px; }
+
+  /* lighter cards */
+  .sol-card, .product-card, .moat-card { padding: 22px 20px; }
+  .sol-card h3, .moat-card h3 { font-size: 1.08rem; }
+  .sol-icon { width: 42px; height: 42px; margin-bottom: 14px; }
+  .callout-gold, .team-card { padding: 22px 20px; }
+  .team-card { margin-top: 28px; gap: 14px; }
+  .market-callout, .gp-callout { padding: 18px 18px 18px 20px; }
+  .sol-target { display: block; text-align: left; }
+  .sol-target .icon { display: inline-block; vertical-align: -4px; margin-right: 6px; }
+  .sol-target strong { margin-right: 4px; }
+
+  /* R&D stats: two figures side by side */
+  .rd-stats { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 18px 16px; padding: 22px 20px; }
+  .rd-stats > :not(.rd-note) { min-width: 0; }
+  .rd-stat-num { font-size: 2.4rem; }
+  .rd-stat-label { font-size: 0.875rem; line-height: 1.35; }
+  .rd-note { grid-column: 1 / -1; font-size: 0.875rem; padding-top: 14px; border-top: 1px solid var(--line); }
+
+  /* numbered lists → one grouped list card, like an exchange's market list */
+  .dir-grid, .roadmap-grid, .chip-grid {
+    gap: 0; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-card); position: relative;
+  }
+  .dir-grid::before, .roadmap-grid::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--grad); z-index: 1; }
+  .roadmap-grid::before { background: var(--grad-amber); }
+  .dir-card, .roadmap-item, .scenario-chip { border: 0; border-radius: 0; box-shadow: none; background: transparent; padding: 15px 16px; gap: 14px; }
+  .dir-card + .dir-card, .roadmap-item + .roadmap-item, .scenario-chip + .scenario-chip { border-top: 1px solid var(--line); }
+  .dir-card:hover, .roadmap-item:hover { transform: none; box-shadow: none; }
+  .dir-card p, .roadmap-item p { font-size: 0.9375rem; line-height: 1.4; }
+  .dir-num, .roadmap-num { font-size: 0.75rem; padding: 6px 7px; }
+  .chip-grid { box-shadow: none; background: var(--bg-1); }
+  .scenario-chip { padding: 12px 14px; }
+
+  /* key data → list rows: label left, figure right */
+  .data-stack { gap: 0; }
+  .data-stack-label { margin-bottom: 10px; }
+  .data-card {
+    display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 14px;
+    border-radius: 0; box-shadow: none; padding: 14px 16px 14px 18px; border-bottom-width: 0;
+  }
+  .data-card:last-child { border-bottom-width: 1px; }
+  .data-card::after { content: none; }
+  .data-card::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 3px; background: var(--grad); }
+  .data-card:hover { transform: none; box-shadow: none; }
+  .data-num { order: 2; font-size: 1.3rem; text-align: right; white-space: nowrap; }
+  .data-label { order: 1; font-size: 0.84rem; line-height: 1.4; color: var(--text-2); }
+  .target-strip { padding: 16px 18px; }
+
+  /* tables → stacked cards (no sideways scrolling) */
+  .table-wrap { overflow: visible; border-radius: 0; background: transparent; border: 0; box-shadow: none; }
+  .data-table { min-width: 0; background: transparent; }
+  .data-table thead { display: none; }
+  .data-table, .data-table tbody, .data-table tr, .data-table th, .data-table td { display: block; width: 100%; }
+  .data-table tbody { display: grid; gap: 10px; }
+  .data-table tbody tr { background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-card); position: relative; padding: 4px 0; }
+  .data-table tbody tr::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--grad); }
+  .data-table tbody th { padding: 14px 16px 8px; border: 0; font-size: 1rem; }
+  .data-table td { padding: 8px 16px; border: 0; font-size: 0.9rem; }
+  .data-table td[data-label] { display: grid; grid-template-columns: 38% 1fr; gap: 12px; border-top: 1px solid var(--line); }
+  .data-table td[data-label]::before { content: attr(data-label); font-family: var(--font-mono); font-size: 0.68rem; font-weight: 500; color: var(--muted); padding-top: 3px; }
+  html[lang="en"] .data-table td[data-label]::before { text-transform: uppercase; letter-spacing: 0.06em; }
+  .data-table td:empty, .data-table td:only-child { display: none; }
+  /* patent areas: one grouped list, area left, status chip right */
+  .patent-table tbody { gap: 0; border: 1px solid var(--line); background: #fff; box-shadow: var(--shadow-card); position: relative; }
+  .patent-table tbody::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--grad-amber); z-index: 1; }
+  .patent-table tbody tr { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px; border: 0; box-shadow: none; padding: 14px 16px; }
+  .patent-table tbody tr + tr { border-top: 1px solid var(--line); }
+  .patent-table tbody tr::before { content: none; }
+  .patent-table tbody th { padding: 0; font-size: 0.9375rem; line-height: 1.4; }
+  .patent-table td { width: auto; padding: 0; }
+  .patent-table td:nth-of-type(1) { display: none; }
+
+  /* contact */
+  .contact-list { gap: 0; border: 1px solid var(--line); background: #fff; box-shadow: var(--shadow-card); }
+  .contact-list li { padding: 14px 16px; }
+  .contact-list li + li { border-top: 1px solid var(--line); }
+  .contact-list .icon { width: 36px; height: 36px; padding: 8px; border-radius: 50%; }
+  .address-card { padding: 18px; }
+  .contact-info h2, .contact-form-wrap h2 { font-size: 1.3rem; margin-bottom: 18px; }
+
+  /* timeline: tighter */
+  .timeline { padding-left: 34px; }
+  .timeline-item { padding-bottom: 28px; }
+  .timeline-item::before { left: -30px; width: 15px; height: 15px; }
+  .timeline-year { font-size: 0.875rem; padding: 3px 10px; margin-bottom: 8px; }
+  .timeline-text { font-size: 0.9375rem; }
+
+  /* legal pages */
+  .legal-toc { padding: 16px; }
+}
+
 /* ---------- 17. Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
