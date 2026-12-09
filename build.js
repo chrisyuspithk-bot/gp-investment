@@ -219,17 +219,6 @@ ${segs}
     </div>`;
 }
 
-/* Footer language picker: one full-width row per language with its native name. */
-function footerLangPicker(locale, page) {
-  const rows = C.LOCALES.map((l) => {
-    const active = l.code === locale;
-    return `          <li><a class="lang-opt${active ? ' is-active' : ''}" href="${relFor(locale, page, urlFor(l.code, page))}" hreflang="${l.code}" lang="${l.code}"${active ? ' aria-current="true"' : ''} data-lang-switch="${l.code}"><span class="lang-code num">${l.short}</span><span class="lang-name">${l.label}</span><span class="lang-check" aria-hidden="true">${ICONS.check}</span></a></li>`;
-  }).join('\n');
-  return `          <ul class="lang-picker" aria-labelledby="fl-label">
-${rows}
-          </ul>`;
-}
-
 function header(locale, page) {
   const u = C.ui[locale];
   const ct = C.CONTACT;
@@ -289,10 +278,6 @@ function footer(locale, page) {
       <div class="footer-brand">
         <div class="footer-logo">${logoSvg('lg-f')}<span class="logo-word"><span class="logo-name">GP INVESTMENT</span><span class="logo-sub">GROUP LIMITED</span></span></div>
         <p class="footer-tagline">${u.footerTagline}</p>
-        <div class="footer-lang">
-          <span class="footer-lang-label" id="fl-label">${icon('globe')}${u.langLabel}</span>
-${footerLangPicker(locale, page)}
-        </div>
       </div>
       <nav class="footer-col" aria-label="${u.footerNav}">
         <h2 class="footer-heading">${u.footerNav}</h2>
