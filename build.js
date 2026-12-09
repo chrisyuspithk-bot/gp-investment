@@ -9,6 +9,11 @@
 const fs = require('fs');
 const path = require('path');
 const C = require('./content.js');
+const crypto = require('crypto');
+/* cache-busting: ?v=<content hash> so browsers fetch new CSS/JS as soon as it changes */
+const ver = (f) => crypto.createHash('sha1').update(fs.readFileSync(path.join(__dirname, f))).digest('hex').slice(0, 8);
+const CSS_V = ver('assets/css/main.css');
+const JS_V = ver('assets/js/main.js');
 
 const ROOT = __dirname;
 const LOCALES = C.LOCALES.map((l) => l.code);
@@ -203,7 +208,7 @@ ${others.map((o) => `  <meta property="og:locale:alternate" content="${o}">`).jo
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="${fontsUrl(locale)}">
 ${extraFontLinks(locale)}
-  <link rel="stylesheet" href="${assetFor(locale, page, 'assets/css/main.css')}">
+  <link rel="stylesheet" href="${assetFor(locale, page, 'assets/css/main.css')}?v=${CSS_V}">
 ${redirectScript}${jsonLd(locale, page)}
 </head>`;
 }
@@ -359,7 +364,7 @@ ${header(locale, page)}
 ${main}
   </main>
 ${footer(locale, page)}
-  <script src="${assetFor(locale, page, 'assets/js/main.js')}" defer></script>
+  <script src="${assetFor(locale, page, 'assets/js/main.js')}?v=${JS_V}" defer></script>
 </body>
 </html>
 `;
@@ -897,7 +902,7 @@ ${blocks}
     </section>
   </main>
 ${footer(DEFAULT_LOCALE, 'home')}
-  <script src="${assetFor(DEFAULT_LOCALE, 'home', 'assets/js/main.js')}" defer></script>
+  <script src="${assetFor(DEFAULT_LOCALE, 'home', 'assets/js/main.js')}?v=${JS_V}" defer></script>
 </body>
 </html>
 `;
