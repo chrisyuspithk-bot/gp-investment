@@ -410,10 +410,15 @@ function renderHome(locale) {
           <h1 data-reveal>${h.h1[0]}<br><span class="hero-grad">${h.h1Short ? `<span class="only-wide">${h.h1[1]}</span><span class="only-phone">${h.h1Short}</span>` : h.h1[1]}</span></h1>
           <p class="hero-sub only-wide" data-reveal>${h.sub}</p>
           <p class="hero-sub only-phone" data-reveal>${h.subShort}</p>
-          <ul class="hero-stats only-phone" data-reveal>${h.proof.map((x) => `<li><span class="hs-v num">${x.v}</span><span class="hs-l">${x.l}</span></li>`).join('')}</ul>
           <div class="hero-ctas" data-reveal>
-            <a class="btn btn-primary btn-lg" href="${relFor(locale, 'home', urlFor(locale, 'solutions'))}">${h.ctaPrimary} ${icon('arrow', 'icon-arrow')}</a>
-            <a class="btn btn-secondary btn-lg" href="${relFor(locale, 'home', urlFor(locale, 'opportunities'))}">${h.ctaSecondary}</a>
+            <a class="btn btn-primary btn-lg" href="${relFor(locale, 'home', urlFor(locale, 'solutions'))}"><span class="only-wide">${h.ctaPrimary}</span><span class="only-phone">${h.ctaShort[0]}</span> ${icon('arrow', 'icon-arrow')}</a>
+            <a class="btn btn-secondary btn-lg" href="${relFor(locale, 'home', urlFor(locale, 'opportunities'))}"><span class="only-wide">${h.ctaSecondary}</span><span class="only-phone">${h.ctaShort[1]}</span></a>
+          </div>
+          <div class="mkt only-phone" data-reveal>
+            <div class="mkt-head"><span class="mkt-title">${h.figuresTitle}</span><span class="mkt-tag num">${h.figuresTag}</span></div>
+            <ul class="mkt-list">${h.figures.map((f) => `
+              <li class="mkt-row"><span class="mkt-sym tone-${f.tone} num" aria-hidden="true">${f.sym}</span><span class="mkt-name"><span class="mkt-n">${f.name}</span><span class="mkt-s">${f.sub}</span></span><span class="mkt-val num">${f.val}</span></li>`).join('')}
+            </ul>
           </div>
         </div>
         <div class="hero-visual" aria-hidden="true">
