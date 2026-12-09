@@ -956,8 +956,11 @@ html[lang="en"] .legal-toc-title { text-transform: uppercase; letter-spacing: 0.
 }
 
 /* ---------- 16b. Phone polish (home first, shared bits everywhere) ---------- */
+.only-phone { display: none !important; }
 @media (max-width: 767px) {
   .section { padding-block: 64px; }
+  .only-wide { display: none !important; }
+  .only-phone { display: revert !important; }
 
   /* hero: tighter copy, full-width square CTAs, compact token visual */
   .hero-home { padding-bottom: 40px; }

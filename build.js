@@ -396,9 +396,10 @@ function renderHome(locale) {
   const main = `    <section class="hero hero-home" id="s1-hero">
       <div class="hero-frame container">
         <div class="hero-inner">
-          <p class="hero-pill" data-reveal><span class="pulse-dot" aria-hidden="true"></span>${h.overline}</p>
+          <p class="hero-pill" data-reveal><span class="pulse-dot" aria-hidden="true"></span><span class="only-wide">${h.overline}</span><span class="only-phone">${h.overlineShort}</span></p>
           <h1 data-reveal>${h.h1[0]}<br><span class="hero-grad">${h.h1[1]}</span></h1>
-          <p class="hero-sub" data-reveal>${h.sub}</p>
+          <p class="hero-sub only-wide" data-reveal>${h.sub}</p>
+          <p class="hero-sub only-phone" data-reveal>${h.subShort}</p>
           <div class="hero-ctas" data-reveal>
             <a class="btn btn-primary btn-lg" href="${relFor(locale, 'home', urlFor(locale, 'solutions'))}">${h.ctaPrimary} ${icon('arrow', 'icon-arrow')}</a>
             <a class="btn btn-secondary btn-lg" href="${relFor(locale, 'home', urlFor(locale, 'opportunities'))}">${h.ctaSecondary}</a>
